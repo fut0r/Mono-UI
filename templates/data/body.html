@@ -1,0 +1,67 @@
+<header>
+  <div>
+    <strong>Storehouse</strong>
+    <span>Inventory / Workshop 03</span>
+  </div>
+  <button class="mono-btn mono-outlined" id="export">Export JSON</button>
+</header>
+<main class="mono-card" id="main" data-mono-density="compact">
+  <h1 class="mono-headline">Equipment register</h1>
+  <div class="actions">
+    <input
+      id="search"
+      class="mono-input"
+      type="search"
+      aria-label="Find equipment"
+      placeholder="Filter by item or location"
+    />
+    <button class="mono-btn mono-primary mono-raised" id="add" aria-haspopup="dialog">Add item</button>
+  </div>
+  <p id="change" role="status"></p>
+  <div class="mono-responsive-table" tabindex="0" role="region" aria-label="Equipment list">
+    <table
+      class="mono-table mono-bordered mono-sticky"
+      data-mono-density="compact"
+      aria-label="Equipment"
+    >
+      <thead>
+        <tr>
+          <th><button class="text-action" data-key="id">ID</button></th>
+          <th><button class="text-action" data-key="item">Item</button></th>
+          <th><button class="text-action" data-key="room">Location</button></th>
+          <th><button class="text-action" data-key="qty">Quantity</button></th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  <div class="actions pager">
+    <p role="status" id="position"></p>
+    <button class="mono-btn mono-outlined" id="prev">Previous</button>
+    <button class="mono-btn mono-outlined" id="next">Next</button>
+  </div>
+</main>
+<dialog id="editor" aria-labelledby="heading">
+  <form>
+    <h2 id="heading" class="mono-headline">Add item</h2>
+    <label>Item<input class="mono-input" id="item" required maxlength="60" pattern=".*\S.*" /></label>
+    <label
+      >Location<input class="mono-input" id="room" required maxlength="40" pattern=".*\S.*"
+    /></label>
+    <label
+      >Quantity<input class="mono-input" id="qty" type="number" min="0" max="9999" required
+    /></label>
+    <div class="actions">
+      <button type="button" class="mono-btn mono-flat" id="cancel">Cancel</button>
+      <button class="mono-btn mono-raised mono-primary">Save</button>
+    </div>
+  </form>
+</dialog>
+<dialog id="confirm" aria-labelledby="question">
+  <h2 class="mono-headline" id="question">Remove item?</h2>
+  <form method="dialog" class="actions">
+    <button class="mono-btn mono-flat" autofocus>Cancel</button>
+    <button class="mono-btn mono-raised" id="remove">Remove</button>
+  </form>
+</dialog>

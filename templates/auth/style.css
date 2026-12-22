@@ -1,0 +1,86 @@
+body {
+  background: #e6edf3;
+}
+#main {
+  width: min(792px, 92%);
+  margin: auto;
+  padding: 0;
+  display: grid;
+  grid-template-columns: 42% 1fr;
+  box-shadow: 0 4px 18px #16324d28;
+  overflow: hidden;
+}
+.brand,
+.access {
+  padding: clamp(22px, 4vw, 44px);
+}
+.brand {
+  background: #113c59;
+  color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.brand h1 {
+  font-family: 'Roboto Slab', serif;
+  font-weight: 600;
+}
+.brand p {
+  font-family: Lato, sans-serif;
+}
+.brand p:last-child {
+  margin-top: auto;
+  color: #e2f2f9;
+}
+.access {
+  background: #fff;
+}
+.actions {
+  border-bottom: 1px solid #dee6ec;
+  margin-bottom: 28px;
+}
+.actions button[aria-pressed='true'] {
+  background: none;
+  color: var(--mono-primary);
+  box-shadow: inset 0 -3px;
+}
+label,
+small {
+  display: block;
+}
+label {
+  font-weight: 700;
+  margin: 22px 0 6px;
+}
+label input {
+  display: block;
+  width: 100%;
+  margin-top: 6px;
+  font-weight: 400;
+}
+small {
+  color: #556675;
+}
+#error {
+  color: #a1161d;
+  margin-block: 20px;
+}
+#submit {
+  width: 100%;
+}
+#room h3 {
+  margin: 28px 0 10px;
+}
+#room ul {
+  margin-bottom: 32px;
+  padding-inline-start: 20px;
+}
+@media (max-width: 680px) {
+  #main {
+    grid-template-columns: 1fr;
+    margin-block: 20px;
+  }
+  .brand {
+    gap: 6px;
+  }
+}

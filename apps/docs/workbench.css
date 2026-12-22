@@ -1,0 +1,120 @@
+.workbench .bench-tools {
+  gap: 6px 12px;
+  padding: 8px 12px;
+}
+.workbench .bench-tools select {
+  min-inline-size: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+.workbench .tabs-code button {
+  min-inline-size: 40px;
+}
+.workbench .code-hint {
+  padding: 12px 16px;
+  color: var(--muted);
+}
+#run-status {
+  color: var(--muted);
+  overflow-wrap: anywhere;
+}
+#run-status[data-error] {
+  color: var(--mono-danger);
+}
+.workbench .tabs-code [aria-pressed='true'] {
+  background: var(--selected);
+}
+.workbench .pick-example select {
+  min-inline-size: 0;
+  max-inline-size: 100%;
+}
+.workbench button:disabled {
+  color: var(--muted);
+  cursor: default;
+}
+.workbench .cm-editor.cm-focused {
+  outline: 2px solid var(--focus);
+  outline-offset: -2px;
+}
+.workbench [data-panel] {
+  border-inline-start: 3px solid var(--line);
+}
+.workbench .viewport {
+  background: var(--hover);
+}
+.workbench #stage {
+  box-shadow: 0 0 0 1px var(--line);
+}
+@media (max-width: 560px) {
+  .workbench .bench-tools {
+    padding: 6px;
+    gap: 4px;
+  }
+  .workbench .bench-tools button:not(.raised) {
+    padding: 4px;
+  }
+  .workbench .bench-tools a {
+    margin-inline-start: 0;
+  }
+}
+
+[data-theme='dark'] .workbench .cm-content :is(.tok-tagName, .tok-keyword) {
+  color: #edb5ff;
+}
+[data-theme='dark']
+  .workbench
+  .cm-content
+  :is(.tok-attributeName, .tok-variableName, .tok-propertyName) {
+  color: #afcaff;
+}
+[data-theme='dark'] .workbench .cm-content :is(.tok-string, .tok-number) {
+  color: #91dcc3;
+}
+.workbench #apply-variation {
+  border: 1px solid var(--line);
+  background: var(--paper);
+  padding-inline: 10px;
+}
+.workbench #apply-variation:hover {
+  background: var(--selected);
+}
+
+.bench-panes {
+  min-width: 0;
+}
+.bench-source {
+  min-width: 0;
+  background: var(--paper);
+}
+.workbench label.stack-preview {
+  display: none;
+}
+@container page (min-width:860px) {
+  .workbench label.stack-preview {
+    display: flex;
+  }
+  .workbench:not(:has(#preview-stack:checked)) .bench-panes {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    border-block-end: 1px solid var(--line);
+  }
+  .workbench:not(:has(#preview-stack:checked)) .bench-source {
+    border-inline-start: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+  }
+  .workbench:not(:has(#preview-stack:checked)) .tabs-code {
+    border-block-start: 0;
+  }
+  .workbench:not(:has(#preview-stack:checked)) [data-panel] {
+    block-size: clamp(280px, 37vh, 385px);
+    border: 0;
+    flex: 1 1 auto;
+    min-height: 0;
+  }
+  .workbench:not(:has(#preview-stack:checked)) #stage,
+  .workbench:not(:has(#preview-stack:checked)) #result {
+    min-block-size: 100%;
+    block-size: 100%;
+  }
+}

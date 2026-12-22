@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Loose leaf 001 · The Mono Archive</title>
+    <link rel="icon" href="/mark.svg" />
+    <link rel="stylesheet" href="/fonts/special-elite/index.css" />
+    <link rel="stylesheet" href="/fonts/noto-sans-arabic/index.css" />
+    <link rel="stylesheet" href="/css/mono.min.css" />
+    <link rel="stylesheet" href="reader.css" />
+    <script type="module" src="reader.js"></script>
+  </head>
+  <body>
+    <main>
+      <header><a href="/">Return to Mono UI</a><span>Fiction · No. 001</span></header>
+      <h1>The Mono Archive</h1>
+      <p class="stamp">Lost documentation &nbsp; / &nbsp; Night edition</p>
+      <h2>Project 001</h2>
+      <p>
+        One of the four sorts slipped out of the wordmark. A note on the back of the proof says, “Read
+        the punched positions in each line. File the word, then the letter you recovered from the
+        drawer.”
+      </p>
+      <ol aria-label="Punched positions, numbered from one">
+        <li><span>TYPE</span> <b>03</b></li>
+        <li><span>INK</span> <b>01</b></li>
+        <li><span>LINE</span> <b>03</b></li>
+      </ol>
+      <p>
+        Missing a piece? <a href="/typography/">Check the registration mark by the type specimen.</a>
+      </p>
+      <section aria-labelledby="screen">
+        <h2 id="screen">Press terminal</h2>
+        <div
+          id="transcript"
+          role="log"
+          tabindex="0"
+          aria-label="Terminal output"
+          aria-live="polite"
+          aria-relevant="additions"
+        >
+          Ready. Type help or choose a command.
+        </div>
+        <form>
+          <label for="command">Command</label
+          ><input
+            id="command"
+            maxlength="48"
+            autocomplete="off"
+            autocapitalize="none"
+            spellcheck="false"
+            placeholder="help"
+            required
+          /><button>Run</button>
+        </form>
+        <div id="commands">
+          <button>help</button><button>about</button><button>archive</button><button>credits</button
+          ><button>clear</button>
+        </div>
+      </section>
+      <article hidden id="letter" tabindex="-1">
+        <h2>From the founder’s file</h2>
+        <p>Project founder · Zyad Mohamed (fut0r), ArabDev.</p>
+        <p>Filed by the fictional night editor</p>
+        <p>
+          The empty space in an O is called a counter. We searched every drawer for the lost piece, and
+          the first thing it gave us back was a little more space. Keep this impression for your next
+          page.
+        </p>
+        <details class="fold">
+          <summary>On the back of the proof · <span lang="ar" dir="rtl">على ظهر الورقة</span></summary>
+          <h3>Under the table leg</h3>
+          <p>
+            My father folded yesterday’s paper<br />
+            to keep our kitchen table still.<br />
+            A headline wore away beneath one leg.<br />
+            We ate there for another twenty years.
+          </p>
+          <div lang="ar" dir="rtl">
+            <h3>تحت رِجل الطاولة</h3>
+            <p>
+              طوى أبي جريدة الأمس<br />
+              كي لا تهتزّ طاولة المطبخ.<br />
+              مُحيَ عنوانٌ تحت إحدى أرجلها،<br />
+              وأكلنا حولها عشرين عامًا أخرى.
+            </p>
+          </div>
+          <p class="stamp">
+            From the night editor’s notebook · <span lang="ar" dir="rtl">من دفتر محرّر الليل</span>
+          </p>
+          <p>
+            We saved a seat at the table for the person who was always late. I still count it when I set
+            the plates.
+          </p>
+          <p lang="ar" dir="rtl">
+            كنّا نترك مقعدًا لمن يتأخّر دائمًا. وما زلتُ أحسب حسابه حين أوزّع الأطباق.
+          </p>
+          <p>Every time I open a book she lent me, we still have a page in common.</p>
+          <p lang="ar" dir="rtl">كلّما فتحتُ كتابًا أعارتنيه، وجدتُ أنّ بيننا صفحةً ما زالت تجمعنا.</p>
+        </details>
+        <div class="mono-app mono-panel" data-mono-theme="archive">
+          <h3>Night edition</h3>
+          <p>Specimen 001 · Paper, ink and a red pencil.</p>
+          <button class="mono-btn mono-raised mono-primary" id="export" type="button">
+            Save theme CSS
+          </button>
+        </div>
+        <p>
+          Load the Special Elite stylesheet and the saved CSS after Mono UI. Set
+          <code>data-mono-theme="archive"</code> on a <code>mono-app</code> container.
+        </p>
+      </article>
+      <footer><a href="/licenses/">Back to the ledger</a><a href="/">Return home</a></footer>
+    </main>
+  </body>
+</html>

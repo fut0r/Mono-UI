@@ -1,0 +1,339 @@
+[
+  {
+    "slug": "roboto",
+    "name": "Roboto",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "greek-ext",
+      "greek",
+      "math",
+      "symbols",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Christian Robertson, ParaType, Font Bureau",
+    "attribution": "Copyright 2011 The Roboto Project Authors (https://github.com/googlefonts/roboto-classic)",
+    "version": "3.015",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/roboto"
+  },
+  {
+    "slug": "roboto-condensed",
+    "name": "Roboto Condensed",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "greek-ext",
+      "greek",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Christian Robertson",
+    "attribution": "Copyright 2011 Google Inc. All Rights Reserved.",
+    "version": "3.008",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotocondensed"
+  },
+  {
+    "slug": "roboto-slab",
+    "name": "Roboto Slab",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "greek-ext",
+      "greek",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Christian Robertson",
+    "attribution": "Copyright 2018 The Roboto Slab Project Authors (https://github.com/googlefonts/robotoslab)",
+    "version": "2.002",
+    "license": "Apache-2.0",
+    "licenseFile": "LICENSE.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/robotoslab"
+  },
+  {
+    "slug": "roboto-mono",
+    "name": "Roboto Mono",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "greek",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Christian Robertson",
+    "attribution": "Copyright 2015 The Roboto Mono Project Authors (https://github.com/googlefonts/robotomono)",
+    "version": "3.001",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotomono"
+  },
+  {
+    "slug": "open-sans",
+    "name": "Open Sans",
+    "weights": [
+      300,
+      400,
+      500,
+      600,
+      700,
+      800
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "greek-ext",
+      "greek",
+      "hebrew",
+      "math",
+      "symbols",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Steve Matteson",
+    "attribution": "Copyright 2020 The Open Sans Project Authors (https://github.com/googlefonts/opensans)",
+    "version": "3.003",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/opensans"
+  },
+  {
+    "slug": "lato",
+    "name": "Lato",
+    "weights": [
+      100,
+      300,
+      400,
+      700,
+      900
+    ],
+    "variable": false,
+    "subsets": [
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Łukasz Dziedzic",
+    "attribution": "Copyright (c) 2010-2011 by tyPoland Lukasz Dziedzic with Reserved Font Name \"Lato\". Licensed under the SIL Open Font License, Version 1.1.",
+    "version": "1.104",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/lato"
+  },
+  {
+    "slug": "source-sans-3",
+    "name": "Source Sans 3",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "greek-ext",
+      "greek",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Paul D. Hunt",
+    "attribution": "© 2023 Adobe (http://www.adobe.com/), with Reserved Font Name ‘Source’",
+    "version": "3.052",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourcesans3"
+  },
+  {
+    "slug": "noto-sans",
+    "name": "Noto Sans",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "cyrillic-ext",
+      "cyrillic",
+      "devanagari",
+      "greek-ext",
+      "greek",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Google",
+    "attribution": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
+    "version": "2.015",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans"
+  },
+  {
+    "slug": "noto-sans-arabic",
+    "name": "Noto Sans Arabic",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "arabic",
+      "math",
+      "symbols",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Google",
+    "attribution": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)",
+    "version": "2.012",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansarabic"
+  },
+  {
+    "slug": "special-elite",
+    "name": "Special Elite",
+    "weights": [
+      400
+    ],
+    "variable": false,
+    "subsets": [
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Astigmatic",
+    "attribution": "Copyright (c) 2010 by Brian J. Bonislawsky DBA Astigmatic (AOETI). All rights reserved. Available under the Apache 2.0 licence. http://www.apache.org/licenses/LICENSE-2.0.html",
+    "version": "1.001",
+    "license": "Apache-2.0",
+    "licenseFile": "LICENSE.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/specialelite"
+  },
+  {
+    "slug": "alexandria",
+    "name": "Alexandria",
+    "weights": [
+      100,
+      200,
+      300,
+      400,
+      500,
+      600,
+      700,
+      800,
+      900
+    ],
+    "variable": true,
+    "subsets": [
+      "arabic",
+      "vietnamese",
+      "latin-ext",
+      "latin"
+    ],
+    "designer": "Mohamed Gaber, Julieta Ulanovsky",
+    "attribution": "Copyright 2022 The Alexandria Project Authors (https://github.com/Gue3bara/Alexandria)",
+    "version": "5.100",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/alexandria"
+  },
+  {
+    "slug": "tajawal",
+    "name": "Tajawal",
+    "weights": [
+      200,
+      300,
+      400,
+      500,
+      700,
+      800,
+      900
+    ],
+    "variable": false,
+    "subsets": [
+      "arabic",
+      "latin"
+    ],
+    "designer": "Boutros Fonts, Mourad Boutros, Soulaf Khalifeh",
+    "attribution": "(c) 2017 by Boutros International. All rights reserved.",
+    "version": "1.700",
+    "license": "OFL-1.1",
+    "licenseFile": "OFL.txt",
+    "source": "https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/tajawal"
+  }
+]

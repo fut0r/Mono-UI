@@ -1,0 +1,121 @@
+@layer mono.components {
+  .mono-card,
+  .mono-panel,
+  .mono-paper,
+  .mono-well,
+  .mono-expansion {
+    box-sizing: border-box;
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    background: var(--mono-surface);
+    color: var(--mono-text);
+    overflow-wrap: anywhere;
+    border-radius: var(--mono-radius);
+    box-shadow: var(--mono-elevation-1);
+  }
+  .mono-card {
+    background: var(--mono-card-background, var(--mono-surface));
+    box-shadow: var(--mono-card-shadow, var(--mono-elevation-1));
+    padding: var(--mono-card-padding, calc(var(--mono-spacing) * 2));
+  }
+  .mono-card-header,
+  .mono-panel-header {
+    margin: 0 0 var(--mono-spacing);
+    color: var(--mono-muted);
+    font-size: 0.875rem;
+  }
+  .mono-card-title,
+  .mono-dialog-title,
+  .mono-panel-title {
+    margin: 0 0 var(--mono-spacing);
+    font-family: var(--mono-font-heading, var(--mono-font-family));
+    font-size: var(--mono-title-size);
+    font-weight: var(--mono-title-weight);
+    line-height: var(--mono-title-line-height);
+  }
+  :is(.mono-card-title, .mono-panel-title, .mono-dialog-title):lang(ar) {
+    font-family: var(--mono-font-arabic);
+    line-height: var(--mono-arabic-line-height);
+  }
+  .mono-card-body {
+    margin: 0;
+    color: var(--mono-muted);
+    font-size: 0.9375rem;
+  }
+  .mono-card-actions,
+  .mono-dialog-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--mono-spacing);
+    margin-block-start: calc(var(--mono-spacing) * 2);
+  }
+  .mono-card-actions {
+    margin-inline-start: calc(-1 * var(--mono-spacing));
+    margin-block-end: calc(-0.5 * var(--mono-spacing));
+  }
+  .mono-paper,
+  .mono-well,
+  .mono-panel-body {
+    padding: calc(var(--mono-spacing) * 2);
+  }
+  .mono-panel,
+  .mono-well {
+    border: var(--mono-border-width) solid var(--mono-border);
+    box-shadow: none;
+  }
+  .mono-panel-header {
+    padding: var(--mono-spacing) calc(var(--mono-spacing) * 2);
+    background: var(--mono-surface-inset);
+    border-block-end: var(--mono-border-width) solid var(--mono-border);
+    margin: 0;
+    color: var(--mono-text);
+    font-weight: 500;
+    border-start-start-radius: inherit;
+    border-start-end-radius: inherit;
+  }
+  .mono-well {
+    background: var(--mono-surface-inset);
+    box-shadow: inset 0 1px 2px color-mix(in srgb, var(--mono-text) 10%, transparent);
+  }
+  .mono-accordion {
+    display: grid;
+    min-inline-size: 0;
+    gap: var(--mono-border-width);
+  }
+  .mono-accordion > .mono-expansion:not(:first-child) {
+    border-start-start-radius: 0;
+    border-start-end-radius: 0;
+  }
+  .mono-accordion > .mono-expansion:not(:last-child) {
+    border-end-start-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .mono-expansion > summary {
+    cursor: pointer;
+    padding: calc(var(--mono-spacing) * 1.5) calc(var(--mono-spacing) * 2);
+    font-weight: 500;
+    min-block-size: var(--mono-control-height);
+    box-sizing: border-box;
+  }
+  .mono-expansion > summary:focus-visible {
+    outline: var(--mono-focus-width) solid var(--mono-primary);
+    outline-offset: -3px;
+  }
+  .mono-expansion > summary:hover {
+    background: var(--mono-hover);
+  }
+  .mono-expansion[open] > summary {
+    color: var(--mono-primary);
+  }
+  .mono-expansion > .mono-panel-body {
+    padding-block-start: 0;
+  }
+  @media (forced-colors: active) {
+    .mono-card,
+    .mono-paper,
+    .mono-expansion {
+      border: 1px solid CanvasText;
+    }
+  }
+}

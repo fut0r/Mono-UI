@@ -1,0 +1,25 @@
+[build]
+  command = "npm run build"
+  publish = "site"
+[build.environment]
+  NODE_VERSION = "24"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "strict-origin-when-cross-origin"
+    Permissions-Policy = "camera=(), microphone=(), geolocation=()"
+    Content-Security-Policy = "object-src 'none'; base-uri 'self'; frame-ancestors 'self'; frame-src 'self' about:; form-action 'self'"
+    Cache-Control = "public, max-age=0, must-revalidate"
+[[headers]]
+  for = "/fonts/*"
+  [headers.values]
+    Cache-Control = "public, max-age=86400"
+[[headers]]
+  for = "/downloads/*"
+  [headers.values]
+    Cache-Control = "public, max-age=3600"
+[[headers]]
+  for = "/LICENSE"
+  [headers.values]
+    Content-Type = "text/plain; charset=UTF-8"

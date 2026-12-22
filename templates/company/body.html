@@ -1,0 +1,57 @@
+<header><span>Plate &amp; Press</span><a href="#quote">Estimate a print run</a></header>
+<main id="main">
+  <section class="intro">
+    <p>Commercial printing · Alexandria</p>
+    <h1 class="mono-display-3">Posters, programs<br />and small editions.</h1>
+    <p>
+      We print short runs for musicians, galleries and independent publishers. Choose the paper and
+      number of inks for your next A3 poster.
+    </p>
+  </section>
+  <div class="work">
+    <div class="spec">
+      <h2 class="mono-headline">Plan your print run</h2>
+      <dl>
+        <dt>Trim size</dt>
+        <dd>297 × 420 mm</dd>
+        <dt>Bleed</dt>
+        <dd>3 mm on all sides</dd>
+        <dt>File format</dt>
+        <dd>PDF with embedded fonts</dd>
+        <dt>Turnaround</dt>
+        <dd>5 working days</dd>
+      </dl>
+      <details>
+        <summary>How do I choose a paper?</summary>
+        <p>
+          Use cotton stock for a textured finish and recycled stock for an economical wall poster. Both
+          work with one or two inks.
+        </p>
+      </details>
+    </div>
+    <form id="quote" class="mono-card">
+      <h2 class="mono-title">A3 poster estimate</h2>
+      <label
+        >Paper
+        <select class="mono-select" id="paper">
+          <option value="8">Recycled · 120 gsm</option>
+          <option value="14">Cotton · 180 gsm</option>
+        </select>
+      </label>
+      <label
+        >Inks
+        <select class="mono-select" id="ink">
+          <option value="0">One color</option>
+          <option value="4">Two colors</option>
+        </select>
+      </label>
+      <label
+        >Quantity
+        <input class="mono-input" id="qty" type="number" min="20" max="2000" required value="100" />
+      </label>
+      <small>20 to 2,000 copies · Includes a 300 EGP setup fee.</small>
+      <output class="mono-headline" for="paper ink qty" id="total"></output>
+      <button class="mono-btn mono-primary mono-raised">Download estimate</button>
+    </form>
+  </div>
+</main>

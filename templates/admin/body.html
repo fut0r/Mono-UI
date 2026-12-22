@@ -1,0 +1,57 @@
+<header>
+  <strong class="mono-title">Dispatch / Order desk</strong>
+  <label
+    >Branch
+    <select id="branch" class="mono-select">
+      <option>All branches</option>
+      <option>Garden City</option>
+      <option>Mansoura</option>
+      <option>Giza</option>
+    </select>
+  </label>
+</header>
+<main id="main">
+  <h1 class="mono-display-1">Order overview</h1>
+  <p>Sample orders for the week of 5 May</p>
+  <div class="report">
+    <dl class="mono-card">
+      <div>
+        <dt>Orders</dt>
+        <dd id="orders"></dd>
+      </div>
+      <div>
+        <dt>Value</dt>
+        <dd id="value"></dd>
+      </div>
+      <div>
+        <dt>Awaiting dispatch</dt>
+        <dd id="pending"></dd>
+      </div>
+    </dl>
+    <section class="mono-card">
+      <h2 class="mono-title">Daily order volume</h2>
+      <ol id="chart"></ol>
+    </section>
+  </div>
+  <section class="queue mono-card">
+    <div class="actions">
+      <h2 class="mono-title">Fulfillment queue</h2>
+      <label><input type="checkbox" id="only" /> Awaiting dispatch only</label>
+    </div>
+    <p id="notice" role="status"></p>
+    <div class="mono-responsive-table" role="region" aria-label="Order details" tabindex="0">
+      <table class="mono-table mono-striped" aria-label="Orders">
+        <thead>
+          <tr>
+            <th>Order</th>
+            <th>Branch</th>
+            <th>Items</th>
+            <th>Value</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+</main>

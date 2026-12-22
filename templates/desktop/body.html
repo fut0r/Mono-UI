@@ -1,0 +1,51 @@
+<header class="actions">
+  <h1 class="mono-title">Workroom</h1>
+  <button class="mono-btn mono-flat" aria-pressed="true" aria-controls="notes">Notes</button>
+  <button class="mono-btn mono-flat" aria-pressed="true" aria-controls="timer">Timer</button>
+  <button class="mono-btn mono-flat" id="arrange">Arrange windows</button>
+</header>
+<main id="main">
+  <p>
+    Use the toolbar to show or hide windows. On wide screens, drag a title or use its arrow keys to move
+    it.
+  </p>
+  <div class="workspace">
+    <section id="notes" class="mono-card">
+      <div class="titlebar">
+        <h2><button class="handle" aria-label="Move notes window">Notes</button></h2>
+        <button class="hide" aria-label="Minimize notes">Minimize</button>
+      </div>
+      <textarea aria-label="Your notes" maxlength="8000">
+Prepare a reading list
+
+1. Select three essays.
+2. Write a short introduction.
+3. Check the page numbers.</textarea>
+      <div class="actions">
+        <span class="mono-code" id="count"></span>
+        <button id="save" class="mono-btn mono-outlined">Save text</button>
+      </div>
+    </section>
+    <section id="timer" class="mono-card">
+      <div class="titlebar">
+        <h2><button class="handle" aria-label="Move timer window">Timer</button></h2>
+        <button class="hide" aria-label="Minimize timer">Minimize</button>
+      </div>
+      <label
+        >Duration
+        <select class="mono-select" id="duration">
+          <option value="60">1 minute</option>
+          <option value="300">5 minutes</option>
+          <option value="900" selected>15 minutes</option>
+          <option value="1500">25 minutes</option>
+        </select>
+      </label>
+      <p class="mono-code" id="clock" role="timer"></p>
+      <p role="status" id="status">Ready</p>
+      <div class="actions">
+        <button id="toggle" class="mono-btn mono-primary mono-raised">Start</button>
+        <button id="reset" class="mono-btn mono-flat">Reset</button>
+      </div>
+    </section>
+  </div>
+</main>

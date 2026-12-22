@@ -1,0 +1,46 @@
+<header>
+  <h1 class="mono-title">Cabinet</h1>
+  <span>Demo drive · Temporary files</span>
+</header>
+<main id="main">
+  <nav aria-label="Folders">
+    <h2 class="mono-title">Folders</h2>
+    <div id="folders"></div>
+  </nav>
+  <section>
+    <div class="actions">
+      <h2 class="mono-headline" id="location"></h2>
+      <button class="mono-btn mono-primary mono-raised" id="new" aria-haspopup="dialog">
+        New text file
+      </button>
+    </div>
+    <p role="status" id="notice"></p>
+    <ul id="list"></ul>
+  </section>
+</main>
+<dialog aria-labelledby="heading">
+  <form>
+    <h2 class="mono-headline" id="heading">New file</h2>
+    <label
+      >Name without the .txt suffix
+      <input
+        id="name"
+        class="mono-input"
+        required
+        maxlength="60"
+        pattern="[\p{L}\p{N} _\-]+"
+        aria-describedby="allowed"
+      />
+    </label>
+    <small id="allowed">Use letters, numbers, spaces, hyphens and underscores.</small>
+    <label
+      >Text
+      <textarea class="mono-input mono-code" id="contents" rows="7" maxlength="12000"></textarea>
+    </label>
+    <p id="error" role="alert"></p>
+    <div class="actions">
+      <button class="mono-btn mono-flat" type="button" id="cancel">Cancel</button>
+      <button class="mono-btn mono-primary mono-raised">Save</button>
+    </div>
+  </form>
+</dialog>
