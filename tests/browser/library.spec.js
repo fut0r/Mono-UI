@@ -166,6 +166,7 @@ test('no horizontal page overflow at target viewport widths', async ({ page }) =
     '/tokens/',
     '/licenses/',
     '/installation/',
+    '/ar/installation/',
     '/downloads/',
     '/utilities/',
     '/examples/',
