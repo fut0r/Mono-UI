@@ -44,7 +44,7 @@ for (const lang of ['', '/ar']) {
     expect(await page.evaluate(() => window.copied)).toBe(command)
     await expect(main.locator('#archive')).toBeVisible()
     if (registryVersion !== version) {
-      const notice = main.locator('.mono-callout')
+      const notice = main.getByRole('note')
       await expect(notice).toContainText(version)
       await expect(notice).toContainText(registryVersion)
       await expect(notice.locator('a[href="#archive"]')).toBeVisible()

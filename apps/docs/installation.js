@@ -7,7 +7,7 @@ export function installation({ ar, version, release, example }) {
   const path = ar ? '/ar' : ''
   const versions =
     dist && dist.version !== version
-      ? `<p class="version-note">${t(
+      ? `<p role="note" class="version-note">${t(
           `For Mono UI ${version}, install the <a href="#archive">local npm archive</a> or download the <a href="#local">compiled ZIP</a>. The npm registry command and both CDN examples use ${dist.version}.`,
           `لتثبيت مونو <bdi>${version}</bdi>، استخدم <a href="#archive">حزمة npm المحلية</a> أو نزّل <a href="#local">ملف ZIP المجمّع</a>. يستخدم أمر التثبيت من سجل npm ومثالا CDN الإصدار <bdi>${dist.version}</bdi>.`,
         )}</p>`
