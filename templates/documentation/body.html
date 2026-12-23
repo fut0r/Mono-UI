@@ -1,0 +1,39 @@
+<header><strong class="mono-title">Pocket Guide</strong><span>Mono UI · HTML reference</span></header>
+<div class="layout">
+  <nav aria-label="Table of contents">
+    <label>Find a topic
+      <input class="mono-input" type="search" placeholder="Try spacing" id="query">
+    </label>
+    <a href="#headings">Text roles</a>
+    <a href="#buttons">Actions</a>
+    <a href="#surfaces">Surfaces</a>
+    <a href="#weights">Text weight</a>
+  </nav>
+  <main id="main">
+    <h1 class="mono-display-1">Common patterns</h1>
+    <p>Paste these examples into a page that loads the Mono UI core and utilities stylesheets.</p>
+    <p role="status" id="results"></p>
+    <section id="headings">
+      <h2 class="mono-headline">Text roles</h2>
+      <p>Keep headings in semantic order. Choose the visual role to adjust size, spacing and weight.</p>
+      <div class="sample"><h3 class="mono-title">Delivery address</h3></div>
+    </section>
+    <section id="buttons">
+      <h2 class="mono-headline">Actions</h2>
+      <p>Use a raised link for a primary destination. An anchor works with the keyboard and keeps the destination visible in its URL.</p>
+      <div class="sample"><a class="mono-btn mono-raised mono-primary" href="#main">Back to top</a></div>
+    </section>
+    <section id="surfaces">
+      <h2 class="mono-headline">Surfaces</h2>
+      <p>Group related details inside a card. Its body provides spacing between the content and the edge.</p>
+      <div class="sample"><div class="mono-card">
+  <p class="mono-card-body">Your parcel is ready for pickup.</p>
+</div></div>
+    </section>
+    <section id="weights">
+      <h2 class="mono-headline">Text weight</h2>
+      <p>Use a weight available in your font. This example uses the utilities stylesheet.</p>
+      <div class="sample"><p class="mono-weight-700">A signature is required.</p></div>
+    </section>
+  </main>
+</div>

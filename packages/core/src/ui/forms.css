@@ -1,0 +1,131 @@
+@layer mono.components {
+  .mono-field {
+    display:grid;
+    align-content:start;
+    gap:calc(var(--mono-spacing)*.65);
+    min-inline-size:0;
+    color:var(--mono-text);
+    font-size:.875rem;
+  }
+  .mono-field:focus-within > label { color:var(--mono-primary) }
+  .mono-input,.mono-select,.mono-textarea {
+    box-sizing:border-box;
+    display:block;
+    inline-size:100%;
+    min-inline-size:0;
+    min-block-size:var(--mono-control-height);
+    padding:calc(var(--mono-spacing)*.75) calc(var(--mono-spacing)*1.5);
+    border:var(--mono-border-width) solid var(--mono-field-border,var(--mono-muted));
+    border-radius:var(--mono-radius);
+    background:var(--mono-field-background,var(--mono-surface));
+    color:var(--mono-text);
+    font:inherit;
+    font-size:max(.875rem,1em);
+    line-height:1.4;
+    transition:border-color var(--mono-motion-duration),box-shadow var(--mono-motion-duration);
+  }
+  :is(.mono-input,.mono-textarea)::placeholder { color:var(--mono-muted);opacity:1 }
+  .mono-textarea { min-block-size:90px;resize:vertical }
+  .mono-select { cursor:pointer }
+  :is(.mono-input,.mono-select,.mono-textarea):focus {
+    outline:none;
+    border-color:var(--mono-primary);
+    box-shadow:inset 0 0 0 1px var(--mono-primary);
+  }
+  .mono-field.mono-underlined :is(.mono-input,.mono-select,.mono-textarea) {
+    background:transparent;
+    padding-inline:0;
+    border-width:0 0 var(--mono-border-width);
+    border-radius:0;
+  }
+  .mono-field.mono-underlined :is(.mono-input,.mono-select,.mono-textarea):focus { box-shadow:inset 0 -1px var(--mono-primary) }
+  :is(.mono-input,.mono-select,.mono-textarea):is([aria-invalid=true],:user-invalid) {
+    border-color:var(--mono-danger);
+    box-shadow:inset 0 -1px var(--mono-danger);
+  }
+  :is(.mono-input,.mono-select,.mono-textarea):is([aria-invalid=true],:user-invalid):focus-visible {
+    outline:var(--mono-focus-width) solid var(--mono-primary);
+    outline-offset:2px;
+  }
+  :is(.mono-input,.mono-select,.mono-textarea):is(:disabled,[readonly]) { background-color:var(--mono-background);color:var(--mono-muted) }
+  :is(.mono-input,.mono-textarea,.mono-select,.mono-range):disabled {cursor:not-allowed;opacity:var(--mono-disabled-opacity)}
+  .mono-help,.mono-error {font-size:.8125rem;color:var(--mono-muted)}
+  .mono-error {color:var(--mono-danger)}
+  /* Keep an empty live error region in the accessibility tree before input. */
+  .mono-error:empty {position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+  .mono-input-group { display:flex;align-items:stretch;min-inline-size:0 }
+  .mono-input-group > * { min-inline-size:0 }
+  .mono-input-group > .mono-btn { flex:none }
+  .mono-input-group > :not(:first-child) {border-start-start-radius:0;border-end-start-radius:0;margin-inline-start:calc(-1*var(--mono-border-width))}
+  .mono-input-group > :not(:last-child) {border-start-end-radius:0;border-end-end-radius:0}
+  .mono-input-group > :focus {z-index:1}
+  .mono-addon {display:flex;align-items:center;background:var(--mono-hover);padding-inline:var(--mono-spacing);border:var(--mono-border-width) solid var(--mono-muted);border-radius:var(--mono-radius)}
+  .mono-check,.mono-radio,.mono-switch {
+    display:inline-flex;
+    gap:var(--mono-spacing);
+    align-items:center;
+    min-block-size:var(--mono-control-height);
+    color:var(--mono-text);
+    cursor:pointer;
+  }
+  :is(.mono-check,.mono-radio,.mono-switch) input {
+    margin:0;
+    accent-color:var(--mono-primary);
+    inline-size:18px;
+    block-size:18px;
+    flex:none;
+    cursor:inherit;
+  }
+  :is(.mono-check,.mono-radio,.mono-switch):has(input:disabled) {opacity:var(--mono-disabled-opacity);cursor:not-allowed}
+  .mono-range {accent-color:var(--mono-primary);min-inline-size:0;inline-size:100%;min-block-size:var(--mono-control-height);cursor:pointer;margin:0}
+  .mono-switch input {
+    appearance:none;
+    position:relative;
+    inline-size:36px;
+    block-size:14px;
+    background:color-mix(in srgb,var(--mono-muted) 52%,var(--mono-surface));
+    border-radius:12px;
+    transition:background var(--mono-motion-duration);
+  }
+  .mono-switch input::before {
+    content:"";
+    position:absolute;
+    inset-block-start:-3px;
+    inset-inline-start:0;
+    inline-size:20px;
+    block-size:20px;
+    background:var(--mono-surface);
+    box-shadow:var(--mono-elevation-2);
+    border:1px solid var(--mono-muted);
+    box-sizing:border-box;
+    border-radius:50%;
+    transition:background var(--mono-motion-duration),inset-inline-start var(--mono-motion-duration);
+  }
+  .mono-switch input:checked {background:color-mix(in srgb,var(--mono-primary) 50%,var(--mono-surface))}
+  .mono-switch input:checked::before {inset-inline-start:16px;background:var(--mono-primary);border-color:var(--mono-primary)}
+  .mono-combobox {position:relative}
+  .mono-options {
+    position:absolute;
+    z-index:var(--mono-z-menu);
+    inset-inline:0;
+    inset-block-start:100%;
+    max-block-size:min(220px,52vh);
+    overflow-y:auto;
+    overscroll-behavior:contain;
+    background:var(--mono-surface);
+    box-shadow:var(--mono-elevation-3);
+    border-radius:var(--mono-radius);
+  }
+  .mono-options [role=option],.mono-no-options:not(:empty) {display:block;padding:var(--mono-spacing) calc(var(--mono-spacing)*1.5);overflow-wrap:anywhere}
+  .mono-options [role=option] {cursor:pointer}
+  .mono-options [role=option]:hover {background:var(--mono-hover)}
+  .mono-options [role=option][data-active] {background:var(--mono-primary);color:var(--mono-on-primary)}
+  .mono-options [role=option][aria-selected=true] {font-weight:600}
+  .mono-no-options {color:var(--mono-muted)}
+  :is(.mono-input,.mono-textarea,.mono-select)[hidden] {display:none}
+  @media (forced-colors:active) {
+    .mono-switch input {appearance:auto;block-size:18px;inline-size:18px}
+    .mono-switch input::before {display:none}
+    :is(.mono-input,.mono-textarea,.mono-select):focus,.mono-options [data-active] {outline:2px solid Highlight}
+  }
+}

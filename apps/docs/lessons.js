@@ -1,0 +1,179 @@
+// Each lesson couples one working change to a way to verify it.
+export function course(ar=false) {
+ const t=(en,arabic)=>ar?arabic:en
+ const rows=[
+ [t('First page','الصفحة الأولى'),'/installation/',
+  t('Extract the distribution and link css/mono.css in the document head. Add the script with defer so it finds the controls after parsing.','فكّ ضغط الحزمة واربط ملف css/mono.css في رأس الصفحة. استخدم defer ليعمل السكربت بعد تحليل عناصر الصفحة.'),
+  t('A colored button alone does not toggle. Include the script and data-mono-press.','لن يتبدل الزر بمجرد تلوينه. أضف السكربت والسمة data-mono-press.'),
+  t('Rename the button and check its pressed state with Space.','غيّر تسمية الزر واختبر حالته بمفتاح المسافة.'),
+  `<button class="mono-btn mono-primary mono-raised" data-mono-press aria-pressed="false">${t('Pin this page','تثبيت الصفحة')}</button>`],
+ [t('Type, color and depth','الخط واللون والظل'),'/foundations/',
+  t('Start with a paper surface. Use a title role for its label and muted text for the date.','ابدأ بسطح ورقي. اختر نمط العنوان للاسم ولونًا هادئًا للتاريخ.'),
+  t('The elevation utility needs css/utilities.css. Do not rely on a shadow to signal focus.','يتطلب الظل ملف css/utilities.css. لا تعتمد عليه وحده لتوضيح التركيز.'),
+  t('Compare elevation 1 and 3, then increase the padding to mono-p-4.','قارن مستويي الظل 1 و3 ثم زد الحشوة إلى mono-p-4.'),
+  `<article class="mono-paper mono-elevation-1 mono-p-3">
+  <h2 class="mono-title">${t('Museum opening','افتتاح المتحف')}</h2>
+  <time class="mono-text-muted" datetime="2027-01-08">${t('8 January','٨ يناير')}</time>
+</article>`],
+ [t('A responsive grid','شبكة متجاوبة'),'/layout/',
+  t('Inside a container, give each direct child of a row six tracks from the small breakpoint. They stack by default.','ضع صفًا داخل حاوية وخصّص لكل ابن مباشر ستة أعمدة بدءًا من العرض الصغير. تتراص العناصر قبل ذلك.'),
+  t('Place the column on the immediate child of the row.','طبّق فئة العمود على الابن المباشر للصف.'),
+  t('Try 375 and 768 pixels. Change the split to four and eight tracks.','جرّب عرض 375 ثم 768 بكسل. وزّع الأعمدة بنسبة أربعة إلى ثمانية.'),
+  `<main class="mono-container">
+  <div class="mono-row">
+    <div class="mono-col-sm-6 mono-well">${t('Local','محلي')}</div>
+    <div class="mono-col-sm-6 mono-well">${t('Regional','إقليمي')}</div>
+  </div>
+</main>`],
+ [t('Compose a search field','بناء حقل بحث'),'/components/',
+  t('Pair an explicit label with a search field. A cluster lets a secondary action wrap when space is limited.','اربط حقل البحث بتسمية واضحة. تسمح المجموعة بانتقال الزر لسطر جديد عند ضيق المساحة.'),
+  t('Set the button type so clearing a value does not submit the form.','حدّد نوع الزر حتى لا يرسل النموذج عند مسح القيمة.'),
+  t('Type a phrase and reset it. Try the outlined button style.','اكتب عبارة وامسحها ثم جرّب الزر المحدّد بإطار.'),
+  `<form class="mono-cluster">
+  <label>${t('Find a station','ابحث عن محطة')}<input type="search" class="mono-input"></label>
+  <button class="mono-btn mono-flat" type="reset">${t('Clear','مسح')}</button>
+</form>`],
+ [t('Navigation and structure','التنقل وبنية التطبيق'),'/layout/',
+  t('Give the toolbar a clear label. A disclosure changes the visibility of the region identified by its target.','سمِّ شريط الأدوات. يتحكم الزر في ظهور القسم الذي يطابق معرّفه.'),
+  t('Target IDs have to be unique. Write the ID without a hash.','يجب أن يكون المعرّف فريدًا. اكتبه دون علامة المربع.'),
+  t('Add a second independent disclosure. Verify both states with Enter.','أضف زر كشف مستقلًا واختبر الحالتين بمفتاح الإدخال.'),
+  `<header class="mono-toolbar"><button class="mono-btn" data-mono-toggle="inbox">${t('Inbox','البريد الوارد')}</button></header>
+<section id="inbox" class="mono-paper" hidden>${t('No unread messages','لا رسائل غير مقروءة')}</section>`],
+ [t('Listen for events','الاستماع للأحداث'),'/api/',
+  t('Open a native dialog through a trigger. In JavaScript, subscribe to mono:close on the dialog before interacting.','افتح حوارًا أصليًا بزر. استمع إلى الحدث mono:close على عنصر الحوار قبل التفاعل.'),
+  t('Listen on the dialog or an ancestor, since a sibling button will miss the event.','استمع على الحوار أو أحد أسلافه، فالزر المجاور لا يستقبل الحدث.'),
+  t('Update the output on mono:open as well. Compare Escape and Close.','حدّث النتيجة عند mono:open أيضًا. قارن بين مفتاح الهروب وزر الإغلاق.'),
+  `<button class="mono-btn mono-raised" data-mono-open="details">${t('Details','التفاصيل')}</button>
+<dialog id="details" class="mono-dialog" aria-label="${t('Details','التفاصيل')}">
+  <p>${t('Delivery takes two days.','يستغرق التوصيل يومين.')}</p>
+  <button class="mono-btn" data-mono-close>${t('Close','إغلاق')}</button>
+</dialog>
+<output aria-live="polite"></output>`,
+  `document.querySelector('dialog').addEventListener('mono:close', () => {
+  document.querySelector('output').value = '${t('Closed','أُغلق الحوار')}'
+})`],
+ [t('Validate at the field','التحقق من الحقول'),'/components/',
+  t('Connect a required email input to an error message by ID. Submit to read the browser’s localized feedback.','اربط حقل البريد الإلزامي برسالة خطأ عبر المعرّف. أرسل النموذج لرؤية رسالة المتصفح.'),
+  t('Keep the required attribute. Styling alone cannot enforce a constraint.','أبقِ السمة required، فالتنسيق وحده لا يفرض شرطًا.'),
+  t('Test a blank value, a partial address and a valid example.com address.','اختبر قيمة فارغة وعنوانًا ناقصًا ثم بريدًا صالحًا على example.com.'),
+  `<form data-mono-validate class="mono-stack">
+  <label>${t('Email','البريد الإلكتروني')}<input class="mono-input" type="email" required data-mono-error="hint" aria-describedby="hint"></label>
+  <output id="hint" aria-live="polite"></output>
+  <button class="mono-btn mono-solid">${t('Check','تحقق')}</button>
+</form>`,
+  `document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  document.querySelector('output').value = '${t('Valid address','عنوان صالح')}'
+}`],
+ [t('Icons with names','تسمية الأيقونات'),'/icons/',
+  t('Import icons/material/index.css. Pair the icon with visible text. Screen readers should hear the label only once.','حمّل icons/material/index.css وأضف نصًا مرئيًا إلى الأيقونة كي ينطق قارئ الشاشة الاسم مرة واحدة.'),
+  t('Avoid hiding the button itself from assistive technology.','أخفِ الأيقونة الزخرفية عن التقنيات المساعدة واترك الزر متاحًا.'),
+  t('Pick a different glyph in the icon browser and paste its class list.','اختر رمزًا من المستعرض والصق فئاته.'),
+  `<button class="mono-btn mono-outlined" data-mono-press aria-pressed="false">
+  <span class="mono-material mono-material-star" aria-hidden="true"></span>
+  ${t('Favorite','المفضلة')}
+</button>`],
+ [t('Sort a data table','ترتيب جدول البيانات'),'/components/',
+  t('Put a button inside a column header and sort a numeric column. The component updates aria-sort with the current direction.','ضع زرًا في رأس العمود الرقمي لترتيب القيم. يحدّث المكوّن السمة aria-sort.'),
+  t('Use a raw numeric data-mono-value when rendering a formatted currency.','عند عرض عملة منسقة، استخدم رقمًا خامًا في data-mono-value.'),
+  t('Add a row for 12 units. Test ascending and descending order.','أضف صفًا بقيمة 12 واختبر الاتجاهين.'),
+  `<table class="mono-table" data-mono-table>
+  <thead><tr><th>${t('Item','الصنف')}</th><th data-mono-sort="number"><button>${t('Units','العدد')} ↕</button></th></tr></thead>
+  <tbody><tr><td>${t('Pens','أقلام')}</td><td>20</td></tr>
+  <tr><td>${t('Books','كتب')}</td><td>4</td></tr></tbody>
+</table>`],
+ [t('Search long lists','البحث في القوائم الطويلة'),'/components/',
+  t('Enhance a native select. The original options remain the source of the values submitted by the form.','حسّن قائمة اختيار أصلية. تبقى الخيارات الأصلية مصدر القيم المرسلة.'),
+  t('Use one selection per field. Multiple selection is not part of this control.','اختر قيمة واحدة في الحقل، فهو لا يدعم الاختيار المتعدد.'),
+  t('Search by a partial name and choose a result with the arrow keys and Enter.','ابحث بجزء من الاسم واختر نتيجة بالأسهم ومفتاح الإدخال.'),
+  `<label for="city">${t('City','المدينة')}</label>
+<select id="city" name="city" data-mono-searchable>
+  <option>${t('Cairo','القاهرة')}</option>
+  <option>${t('Alexandria','الإسكندرية')}</option>
+  <option>${t('Aswan','أسوان')}</option>
+</select>`,'','',340],
+ [t('Scope a theme','حصر المظهر في قسم'),'/customization/',
+  t('Apply the theme to a parent and opt in to the app background. Compare the nested sample with the outer page.','ضع المظهر على العنصر الأب وطبّق خلفية التطبيق. قارن العينة الداخلية بالصفحة.'),
+  t('A named theme supplies its own palette. Override the color on that scope.','لكل مظهر لوحة ألوانه. عدّل اللون داخل النطاق نفسه.'),
+  t('Switch professional to contrast. Verify the surrounding text is unchanged.','بدّل professional إلى contrast وتأكد من ثبات النص المحيط.'),
+  `<p>${t('Standard account','حساب عادي')}</p>
+<div class="mono-app mono-p-3" data-mono-theme="professional">
+  <button class="mono-btn mono-raised" aria-pressed="false" data-mono-press>${t('Priority','أولوية')}</button>
+</div>`],
+ [t('Define a token','تعريف خاصية تصميم'),'/tokens/',
+  t('Assign a primary color and shape to a project section. The button inherits both properties.','حدّد لونًا أساسيًا وشكلًا لقسم المشروع. يرث الزر الخاصيتين.'),
+  t('Changing the primary color can reduce contrast. Check the foreground too.','قد يقلل تعديل اللون الأساسي التباين. افحص لون النص أيضًا.'),
+  t('Add --mono-on-primary and test a pale background.','أضف --mono-on-primary وجرّب خلفية فاتحة.'),
+  `<div class="station"><button class="mono-btn mono-raised" data-mono-press aria-pressed="false">${t('Save station','حفظ المحطة')}</button></div>`,'',
+  '.station { --mono-primary: #00695c; --mono-on-primary: #fff; --mono-radius: 6px; }'],
+ [t('Density and dark surfaces','الكثافة والأسطح الداكنة'),'/studio/theme/',
+  t('Set the surface palette and control dimensions independently. A compact toolbar can live inside a comfortable page.','حدّد ألوان الأسطح وأبعاد الحقول على نحو مستقل. يمكن دمج شريط مدمج في صفحة واسعة.'),
+  t('Keep touch targets large enough when reducing space.','احرص على مساحة لمس كافية عند تقليل التباعد.'),
+  t('Compare compact, standard and comfortable. Measure a control in each mode.','قارن حالات الكثافة الثلاث وقس ارتفاع الحقل في كل حالة.'),
+  `<div class="mono-app mono-p-3" data-mono-theme="dark" data-mono-density="compact">
+  <label>${t('Filter','تصفية')}<input class="mono-input" type="search"></label>
+</div>`],
+ [t('Arabic interfaces','الواجهات العربية'),'/usage/',
+  t('Set lang and dir on the region. Arabic line height leaves room for marks. Isolate the tracking ID inside bdi.','حدّد اللغة والاتجاه على القسم. يسمح ارتفاع السطر بالتشكيل. اعزل رقم التتبع داخل bdi.'),
+  t('Text alignment alone does not change reading direction.','محاذاة النص وحدها لا تغيّر اتجاه القراءة.'),
+  t('Replace the code with a long Latin identifier and try narrow widths.','استبدل الرمز بمعرّف لاتيني طويل وجرّب العرض الضيق.'),
+  '<article lang="ar" dir="rtl" class="mono-type mono-paper"><h2 class="mono-title">حالة الطلب</h2><p>وصلت الشحنة <bdi>CA-308</bdi> إلى مركز التوزيع.</p></article>'],
+ [t('Keyboard testing','اختبار لوحة المفاتيح'),'/api/',
+  t('Make the trigger a real button. Tab into it, press Space and check the expanded announcement.','استخدم زرًا حقيقيًا. انتقل إليه بمفتاح Tab واضغط المسافة وتحقق من إعلان حالة الفتح.'),
+  t('Avoid positive tabindex values. Follow the reading order in the markup.','تجنّب القيم الموجبة للسمة tabindex واتبع ترتيب القراءة في الشيفرة.'),
+  t('Open the region, reach the next field, then return with Shift and Tab.','افتح القسم وانتقل إلى الحقل التالي ثم عُد باستخدام Shift وTab.'),
+  `<button class="mono-btn mono-outlined" data-mono-toggle="more">${t('More options','خيارات إضافية')}</button>
+<div id="more" hidden><label>${t('Notes','ملاحظات')}<input class="mono-input"></label></div>`],
+ [t('Mount and unmount in a framework','الربط مع أطر العمل'),'/api/',
+  t('Call init after rendering. Return its cleanup from a React effect, call it in Vue onUnmounted, or return it from Svelte onMount.','استدعِ init بعد العرض. أعد دالة التنظيف من تأثير React أو من onMount في Svelte أو استدعها داخل onUnmounted في Vue.'),
+  t('Do not initialize a component during server rendering. Use the mounted DOM element.','لا تهيّئ المكوّن أثناء العرض على الخادم. استخدم العنصر بعد تركيبه.'),
+  t('Unmount and mount twice. One press must cause exactly one change.','أزل العنصر وأعد تركيبه مرتين وتأكد أن الضغطة الواحدة تغيّر الحالة مرة واحدة.'),
+  `<button id="mount" class="mono-btn">${t('Mount or remove','تركيب أو إزالة')}</button><section></section>`,
+  `const panel = document.querySelector('section')
+let cleanup
+document.getElementById('mount').onclick = () => {
+  if (cleanup) {
+    cleanup()
+    panel.replaceChildren()
+    cleanup = null
+  } else {
+    panel.innerHTML = '<button class="mono-btn mono-raised" data-mono-press aria-pressed="false">${t('Pin','تثبيت')}</button>'
+    cleanup = MonoUI.init(panel)
+  }
+}`],
+ [t('Modular imports','الاستيراد الانتقائي'),'/installation/',
+  t('For this button use @arabdev/mono-ui/foundation and @arabdev/mono-ui/components/actions with a CSS-aware bundler.','لهذا الزر استورد @arabdev/mono-ui/foundation و@arabdev/mono-ui/components/actions بأداة تدعم CSS.'),
+  t('An icon class requires a separate icon stylesheet.','تتطلب فئة الأيقونة ملف تنسيق خاصًا بالمجموعة.'),
+  t('Rebuild the ZIP using just the foundation and actions CSS. Compare transfer sizes.','أعد بناء المثال بملفي الأساس والأزرار فقط وقارن حجم النقل.'),
+  `<a class="mono-btn mono-outlined" href="#note">${t('Jump to note','انتقل إلى الملاحظة')}</a><p id="note" tabindex="-1">${t('End of chapter','نهاية الفصل')}</p>`],
+ [t('Production deployment','النشر للإنتاج'),'/downloads/',
+  t('Download this example and inspect the minified file references. Serve the directory and check the network panel.','نزّل المثال وتحقق من مسارات الملفات المصغرة. شغّل خادمًا للمجلد وافحص لوحة الشبكة.'),
+  t('Moving the CSS without its relative font files breaks the font URLs.','نقل ملف التنسيق دون ملفات الخطوط النسبية يعطّل المسارات.'),
+  t('Verify the stylesheet and script return HTTP 200 after deployment.','تحقّق من استجابة 200 لملف التنسيق والسكربت بعد النشر.'),
+  `<div class="mono-callout mono-success" role="status">${t('Build complete','اكتمل البناء')}</div>`],
+ [t('Build a reusable pattern','بناء نمط قابل لإعادة الاستخدام'),'/customization/',
+  t('Compose a small local pattern from a card, a title and a value. Keep project-specific styles under your own class.','اجمع بطاقة وعنوانًا وقيمة في نمط محلي صغير. احصر تنسيقات المشروع في فئة خاصة بك.'),
+  t('Avoid changing all cards to solve a one-view problem.','تجنب تعديل كل البطاقات لحل مشكلة في شاشة واحدة.'),
+  t('Create a second metric with its own accent color.','أنشئ مؤشرًا ثانيًا بلون مختلف.'),
+  `<article class="mono-card metric"><h2 class="mono-card-title">${t('Books on loan','الكتب المعارة')}</h2><strong class="mono-display-1">24</strong></article>`,'',
+  '.metric { border-inline-start: 4px solid var(--mono-primary); }'],
+ [t('Finish a small app','إنجاز تطبيق صغير'),'/templates/',
+  t('Add a record using a form, create a list item, and reset the input. This example keeps its state in the page.','أضف سجلًا بنموذج وأنشئ عنصر قائمة ثم أفرغ الحقل. تبقى البيانات في الصفحة الحالية.'),
+  t('Insert user text with textContent to keep markup inert.','أدرج نص المستخدم عبر textContent حتى لا يُفسَّر كترميز HTML.'),
+  t('Add a remove action to each row and test the full flow without a mouse.','أضف زر حذف لكل صف واختبر العملية كاملة دون فأرة.'),
+  `<form class="mono-cluster"><label>${t('New task','مهمة جديدة')}<input required class="mono-input"></label>
+<button class="mono-btn mono-raised">${t('Add','إضافة')}</button></form><ul aria-live="polite"></ul>`,
+  `const field = document.querySelector('input')
+document.querySelector('form').onsubmit = event => {
+  event.preventDefault()
+  const row = document.createElement('li')
+  row.textContent = field.value
+  document.querySelector('ul').append(row)
+  field.value = ''
+  field.focus()
+}`]
+ ]
+ return rows.map(([name,related,description,mistake,exercise,html,js='',css='',height=225],i)=>({
+   name,related,description,mistake,exercise,html,js,css,height,slug:(ar?'ar-':'')+'lesson-'+(i+1),rtl:ar||i===13
+ }))
+}

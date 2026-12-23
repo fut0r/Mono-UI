@@ -1,0 +1,19 @@
+header, header div { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+header { justify-content: space-between; background: white; padding: 14px 5%; border-bottom: 1px solid var(--mono-border); }
+header strong { font-size: 1.25rem; }
+header span { color: var(--mono-muted); }
+main { width: min(1020px, 94%); margin: 36px auto; padding: clamp(16px, 3vw, 28px); }
+main .actions { margin-top: 16px; }
+#change { margin-bottom: 16px; color: #226437; }
+#change:not(:empty) { margin-top: 12px; }
+#search { width: min(100%, 340px); margin-right: auto; }
+.mono-responsive-table { overflow-x: auto; }
+table { width: 100%; font-variant-numeric: tabular-nums; }
+th, td { white-space: nowrap; text-align: start; }
+th { background: #e7eef3; }
+th[aria-sort="ascending"] button::after { content: " ↑"; }
+th[aria-sort="descending"] button::after { content: " ↓"; }
+td button + button { margin-left: 16px; color: #9d2c2f; }
+.pager p { margin-inline-end: auto; }
+dialog label { display: grid; margin-block: 12px; gap: 4px; }
+#remove { background: #9d2c2f; color: white; }

@@ -1,0 +1,29 @@
+<header class="mono-app-bar">
+  <strong class="mono-title">Project checklist</strong>
+  <label>Theme
+    <select class="mono-select" id="theme">
+      <option value="classic">Classic</option>
+      <option value="professional">Professional</option>
+      <option value="minimal">Minimal</option>
+      <option value="dark">Dark</option>
+      <option value="contrast">High contrast</option>
+    </select>
+  </label>
+</header>
+<main class="mono-card" id="main">
+  <div class="mono-card-body">
+    <h1 class="mono-headline">Prepare for launch</h1>
+    <p id="count" role="status"></p>
+    <progress id="progress" aria-label="Launch progress" value="1" max="4"></progress>
+    <div id="tasks">
+      <label><input type="checkbox" checked><span>Choose a project name</span></label>
+      <label><input type="checkbox"><span>Set the type scale</span></label>
+      <label><input type="checkbox"><span>Check the mobile layout</span></label>
+      <label><input type="checkbox"><span>Share a preview</span></label>
+    </div>
+    <form class="actions">
+      <input id="task" class="mono-input" aria-label="New task" placeholder="New task" maxlength="100" required pattern=".*\S.*">
+      <button class="mono-btn mono-raised mono-primary">Add task</button>
+    </form>
+  </div>
+</main>

@@ -1,0 +1,80 @@
+@layer mono.components {
+  .mono-dialog,.mono-drawer,.mono-menu,.mono-popover,.mono-tooltip {
+    color:var(--mono-text);
+    background:var(--mono-surface);
+    border:0;
+    border-radius:var(--mono-radius);
+    box-sizing:border-box;
+    overflow:auto;
+    overscroll-behavior:contain;
+    overflow-wrap:anywhere;
+    max-inline-size:calc(100vw - 24px);
+    max-block-size:calc(100dvh - 24px);
+    box-shadow:var(--mono-elevation-4);
+  }
+  .mono-dialog,.mono-drawer {
+    z-index:var(--mono-z-dialog);
+    inline-size:var(--mono-dialog-width,440px);
+    padding:calc(var(--mono-spacing)*3);
+    box-shadow:var(--mono-elevation-5);
+  }
+  .mono-dialog::backdrop,.mono-drawer::backdrop,.mono-backdrop {background:var(--mono-scrim,rgb(0 0 0 / .5))}
+  .mono-backdrop {position:fixed;inset:0;z-index:calc(var(--mono-z-dialog) - 1)}
+  .mono-drawer {
+    margin:0;
+    margin-inline-end:auto;
+    padding:calc(var(--mono-spacing)*2) 0;
+    border-radius:0;
+    inline-size:min(320px,88vw);
+    max-block-size:none;
+    block-size:100dvh;
+  }
+  .mono-drawer.mono-end {margin-inline:auto 0}
+  .mono-dialog-title {margin-block-end:calc(var(--mono-spacing)*2)}
+  .mono-dialog-actions {justify-content:flex-end}
+  .mono-menu,.mono-popover,.mono-tooltip {
+    position:fixed;
+    margin:0;
+    inset:auto;
+    z-index:var(--mono-z-menu);
+    font-size:.875rem;
+  }
+  .mono-menu {
+    min-inline-size:min(168px,90vw);
+    padding:var(--mono-spacing) 0;
+    list-style:none;
+    max-block-size:min(75dvh,420px);
+  }
+  .mono-menu [role=menuitem] {
+    display:flex;
+    gap:var(--mono-spacing);
+    align-items:center;
+    inline-size:100%;
+    box-sizing:border-box;
+    padding:var(--mono-spacing) calc(var(--mono-spacing)*2);
+    min-block-size:var(--mono-control-height);
+    border:none;
+    font:inherit;
+    cursor:pointer;
+    color:var(--mono-text);
+    text-decoration:none;
+    text-align:start;
+    background:none;
+    outline-offset:-3px;
+  }
+  .mono-menu [role=menuitem]:is(:focus,:hover) {background:var(--mono-hover)}
+  .mono-menu [role=menuitem]:disabled {cursor:not-allowed;opacity:var(--mono-disabled-opacity)}
+  .mono-popover {inline-size:var(--mono-popover-width,300px);padding:calc(var(--mono-spacing)*2)}
+  .mono-tooltip {
+    padding:6px var(--mono-spacing);
+    font-size:.8125rem;
+    color:var(--mono-surface);
+    background:var(--mono-text);
+    max-inline-size:min(260px,90vw);
+    z-index:var(--mono-z-tooltip);
+    box-shadow:var(--mono-elevation-1);
+  }
+  @media (forced-colors:active) {
+    .mono-dialog,.mono-drawer,.mono-menu,.mono-popover,.mono-tooltip {border:1px solid CanvasText}
+  }
+}

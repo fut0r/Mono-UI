@@ -1,0 +1,6 @@
+* text=auto eol=lf
+packages/fonts/**/*.txt -text
+packages/icons/**/LICENSE.txt -text
+*.woff2 binary
+*.png binary
+apps/docs/icons/* -text

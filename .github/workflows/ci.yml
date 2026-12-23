@@ -1,0 +1,48 @@
+name: Verify
+on:
+  push:
+  pull_request:
+  workflow_call:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx playwright install chromium firefox webkit
+      - run: npm test
+      - run: npm audit --audit-level=high
+      - run: npm run archive:site
+      - name: Rebuild from the distributed source and compare checksums
+        shell: pwsh
+        run: |
+          $version = (Get-Content -Raw -LiteralPath 'package.json' | ConvertFrom-Json).version
+          $expected = Get-Content -Raw -LiteralPath 'release/SHA256SUMS.txt'
+          $folder = Join-Path $env:RUNNER_TEMP 'mono-rebuild'
+          Expand-Archive -LiteralPath "release/mono-ui-$version-source.zip" -DestinationPath $folder
+          Set-Location -LiteralPath (Join-Path $folder "mono-ui-$version-source")
+          npm ci
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          npm run build
+          if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+          if ($expected -cne (Get-Content -Raw -LiteralPath 'release/SHA256SUMS.txt')) {
+            throw 'The source ZIP produced different release checksums.'
+          }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mono-ui-distribution
+          path: release/
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: mono-ui-site
+          path: artifacts/
+          if-no-files-found: error

@@ -1,0 +1,20 @@
+body { background: #f8f6f0; color: #24211c; }
+header, main { margin-inline: auto; width: min(1120px, 89%); }
+header { display: flex; justify-content: space-between; padding-block: 24px; border-bottom: 2px solid; }
+header strong { font: 700 1.4rem "Roboto Condensed", sans-serif; text-transform: uppercase; }
+header a { font-weight: 500; }
+h1 { margin-block: 40px 20px; }
+.actions .mono-btn[aria-pressed=true] { background: var(--mono-primary); color: white; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px), 1fr)); gap: 32px; margin-block: 28px 48px; }
+article { position: relative; }
+.poster { aspect-ratio: 5/6; background: #a0301e; color: #fff4d8; display: flex; flex-direction: column; justify-content: space-between; padding: 9%; font: 800 clamp(3.5rem, 7vw, 6rem)/.93 "Roboto Condensed",sans-serif; letter-spacing: -.025em; }
+.poster small { font: 500 .9375rem/1.25 Roboto,sans-serif; letter-spacing: .04em; }
+article:nth-child(2) .poster { background: #102f46; color: #ffb733; text-align: end; }
+article:nth-child(2) .poster small { border-top: 8px solid; padding-top: 18px; }
+article:nth-child(3) .poster { background: #e6cfce; color: #3b283c; justify-content: center; gap: 20px; }
+article h2 { margin-top: 12px; }
+article h2 button::after { content: ""; position: absolute; inset: 0; }
+article > p { font-size: .9375rem; }
+#about { display: grid; grid-template-columns: 1fr 2fr; border-top: 2px solid; padding-block: 26px; gap: 16px; }
+#about p { max-width: 48ch; font-size: 1.2rem; }
+@media(max-width:560px) { #about { grid-template-columns: 1fr; } }

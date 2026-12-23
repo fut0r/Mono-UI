@@ -1,0 +1,32 @@
+<header>
+  <strong class="mono-title">Relay</strong>
+  <span class="mono-code">reader / web</span>
+  <span>Build simulator</span>
+</header>
+<main id="main" data-mono-density="compact">
+  <section class="summary">
+    <div>
+      <p class="mono-code">main · 0c42e1f</p>
+      <h1 class="mono-headline">Bundle the reader theme</h1>
+    </div>
+    <div class="actions">
+      <span id="status" role="status">Passed</span>
+      <button class="mono-btn mono-raised mono-primary" id="run">Replay build</button>
+    </div>
+  </section>
+  <div class="workspace">
+    <nav aria-label="Build stages">
+      <h2 class="mono-title">Pipeline</h2>
+      <div id="stages"></div>
+    </nav>
+    <section class="console">
+      <div class="actions">
+        <h2 class="mono-title">Output</h2>
+        <input id="query" class="mono-input" type="search" aria-label="Filter log lines" placeholder="Filter log lines">
+      </div>
+      <ol class="mono-code" id="log"></ol>
+      <p id="matches"></p>
+    </section>
+  </div>
+  <p class="note">This example replays sample logs. No commands run on your device.</p>
+</main>
