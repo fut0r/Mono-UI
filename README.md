@@ -21,25 +21,34 @@ npm run dev
 
 Open [the local guide](http://127.0.0.1:4173/), [Arabic documentation](http://127.0.0.1:4173/ar/), [components](http://127.0.0.1:4173/components/), [fonts](http://127.0.0.1:4173/typography/), [Playground](http://127.0.0.1:4173/playground/) or [Mono Studio](http://127.0.0.1:4173/studio/). The development command builds static files once. To pick up source edits, run `npm run build` again. Use `npm run preview` to serve an existing build.
 
+[What changed in each release](CHANGELOG.md) · [GitHub releases](https://github.com/fut0r/Mono-UI/releases)
+
 ## Install
 
-For **1.0.2**, save the [npm tarball](https://mono-ui.arabdev.site/downloads/arabdev-mono-ui-1.0.2.tgz) in your application directory. If you built the project locally, copy it from `release/`. Install the archive directly.
+Install [Mono UI 1.0.2 from npm](https://www.npmjs.com/package/@arabdev/mono-ui/v/1.0.2).
+
+```sh
+npm install @arabdev/mono-ui@1.0.2
+```
+
+For plain HTML, use either [jsDelivr](https://cdn.jsdelivr.net/npm/@arabdev/mono-ui@1.0.2/css/mono.min.css) or [UNPKG](https://unpkg.com/@arabdev/mono-ui@1.0.2/css/mono.min.css). Load the stylesheet and browser script from the same version.
+
+```html
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@arabdev/mono-ui@1.0.2/css/mono.min.css" />
+<script src="https://cdn.jsdelivr.net/npm/@arabdev/mono-ui@1.0.2/js/mono.min.js" defer></script>
+```
+
+### Offline installation
+
+For **1.0.2**, save the [npm tarball](https://github.com/fut0r/Mono-UI/releases/download/v1.0.2/arabdev-mono-ui-1.0.2.tgz) in your application directory. If you built the project locally, copy it from `release/`. Install the archive directly.
 
 ```sh
 npm install ./arabdev-mono-ui-1.0.2.tgz
 ```
 
-To use the **1.0.1** [registry release](https://www.npmjs.com/package/@arabdev/mono-ui/v/1.0.1), install this exact version.
-
-```sh
-npm install @arabdev/mono-ui@1.0.1
-```
-
-For plain HTML with 1.0.1, copy the versioned [jsDelivr or UNPKG example](https://mono-ui.arabdev.site/installation/#cdn) or [read the instructions in Arabic](https://mono-ui.arabdev.site/ar/installation/#cdn). Load one browser script, which initializes the controls automatically.
-
 ### Self-hosted files
 
-Extract the [1.0.2 compiled ZIP](https://mono-ui.arabdev.site/downloads/mono-ui-1.0.2.zip). Use the following links from an HTML file beside `css/`, `fonts/` and `js/`.
+Extract the [1.0.2 compiled ZIP](https://github.com/fut0r/Mono-UI/releases/download/v1.0.2/mono-ui-1.0.2.zip). Use the following links from an HTML file beside `css/`, `fonts/` and `js/`.
 
 ```html
 <link rel="stylesheet" href="css/mono.css" />
@@ -98,7 +107,7 @@ import '@arabdev/mono-ui/components/card'
 
 Load the foundation once. Use the final segment of each [component guide](https://mono-ui.arabdev.site/components/) URL as the import name. For instance, `components/searchable-select` includes its field, search input and list of options. Import separate controls that you compose together, such as a button that opens a dialog. Add `@arabdev/mono-ui/layout` if your page uses the grid or layout helpers.
 
-All eight group imports remain available under `@arabdev/mono-ui/components/` in both versions. Choose from `actions`, `forms`, `navigation`, `surfaces`, `overlays`, `feedback`, `data` and `professional`. In the 1.0.2 ZIP, `css/components/` contains the individual and group stylesheets, minified files and source maps.
+All eight group imports remain available under `@arabdev/mono-ui/components/` in 1.0.2. Choose from `actions`, `forms`, `navigation`, `surfaces`, `overlays`, `feedback`, `data` and `professional`. In the 1.0.2 ZIP, `css/components/` contains the individual and group stylesheets, minified files and source maps.
 
 ## API and source
 

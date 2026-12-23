@@ -455,18 +455,52 @@ export function unmount() {
         .join('') +
       `<h2>${t('Individual font families', 'عائلات الخطوط المنفردة')}</h2>${catalog.map((font) => `<a class="download-row" href="/downloads/${font.slug}.zip" download>${icon('file_download')}${font.name}</a>`).join('')}`,
   )
+  const releaseEntry = (number, title, changes) => {
+    const tag = `<bdi dir="ltr">v${number}</bdi>`
+    const heading = t(`v${number} · ${title}`, `${title} · v${number}`)
+    return `<h2 id="v${number.replaceAll('.', '-')}">${heading}</h2>
+      <ul>${changes.map((change) => `<li>${change}</li>`).join('')}</ul>
+      <p><a href="https://github.com/fut0r/Mono-UI/releases/tag/v${number}">${t(`View ${tag} on GitHub`, `عرض الإصدار ${tag} على GitHub`)}</a></p>`
+  }
   guide(
     '/releases/',
     t('Release notes', 'سجل الإصدارات'),
-    `Mono UI ${version}`,
-    h(
-      version.includes('-') ? t('Release candidate', 'إصدار مرشّح') : t('Stable release', 'إصدار مستقر'),
-      t(
-        `You can now ${link('/installation/#components', 'import styles for individual components')}. Searchable selects follow the original field’s visibility and tab order. Expanded tree items keep their own accessible names when their children appear.`,
-        `يمكنك الآن ${link('/installation/#components', 'استيراد أنماط كل مكوّن على حدة')}. تحترم القوائم القابلة للبحث حالة ظهور الحقل الأصلي وترتيب التنقّل بين الحقول. وتحتفظ عناصر الشجرة بأسمائها في قارئ الشاشة عند إظهار العناصر الفرعية.`,
-      ),
-    ) +
-      channels +
+    `Mono UI ${version} · ${version.includes('-') ? t('Release candidate', 'إصدار مرشّح') : t('Stable release', 'إصدار مستقر')}`,
+    channels +
+      releaseEntry('1.0.2', t('Individual component styles', 'أنماط مستقلة لكل مكوّن'), [
+        t(
+          `You can now ${link('/installation/#components', 'import CSS for any of the 74 components')} individually. Existing group imports still work.`,
+          `أصبح بإمكانك ${link('/installation/#components', 'استيراد أنماط CSS لكل مكوّن')} من المكوّنات الـ74 على حدة. ويظلّ استيراد المجموعات متاحًا.`,
+        ),
+        t(
+          'Searchable selects follow the original field’s visibility and tab order. Expanding a tree item preserves its accessible name.',
+          'تتبع القوائم القابلة للبحث حالة ظهور الحقل الأصلي وترتيب التنقّل بمفتاح Tab. ويحتفظ عنصر الشجرة باسمه في قارئ الشاشة عند توسيعه.',
+        ),
+        t(
+          `The ${link('/learn/16/', 'lessons')} now include downloadable HTML, React, Vue and Svelte projects in English and Arabic. On the new homepage, choose ${link('/#demo', 'Live demo')} to open the project desk.`,
+          `أضفنا إلى ${link('/learn/16/', 'الدروس')} مشاريع قابلة للتنزيل بالعربية والإنجليزية باستخدام HTML وReact وVue وSvelte. لفتح لوحة المهام في الصفحة الرئيسية الجديدة، اختر ${link('/#demo', 'تجربة مباشرة')}.`,
+        ),
+      ]) +
+      releaseEntry('1.0.1', t('Tables, menus and Studio', 'الجداول والقوائم والاستوديو'), [
+        t(
+          'Added striped rows, cell borders and sticky table headers. Improved keyboard navigation in nested menus and refined the Professional theme.',
+          'أضفنا تظليل الصفوف بالتناوب وحدود الخلايا وتثبيت رؤوس الجداول أثناء التمرير. وحسّنّا التنقّل بلوحة المفاتيح في القوائم المتداخلة ومظهر المكوّنات في النمط الاحترافي.',
+        ),
+        t(
+          `${link('/studio/theme/', 'Theme Studio')} gained support for importing v1 settings and exporting v2. The guides added editable font pairings, lesson checks and bilingual installation examples.`,
+          `أصبح ${link('/studio/theme/', 'استوديو المظهر')} يستورد ملفات الإعدادات بصيغة <bdi>v1</bdi> ويصدّرها بصيغة <bdi>v2</bdi>. وأضفنا أمثلة قابلة للتحرير لتنسيق الخطوط، وتمارين للتحقّق من نتائج الدروس، وأمثلة للتثبيت باللغتين.`,
+        ),
+      ]) +
+      releaseEntry('1.0.0', t('First stable release', 'أول إصدار مستقر'), [
+        t(
+          'Introduced the HTML, CSS and JavaScript toolkit with five themes, three density settings, a responsive grid, 12 font families and three icon collections.',
+          'ضمّ الإصدار الأول من مكتبة HTML وCSS وJavaScript خمسة مظاهر وثلاثة مستويات للكثافة وشبكة متجاوبة و12 عائلة خطوط وثلاث مجموعات أيقونات.',
+        ),
+        t(
+          'Shipped English and Arabic documentation, 20 lessons, 13 templates, the Playground editor and Mono Studio.',
+          'وفّرنا التوثيق بالعربية والإنجليزية، و20 درسًا، و13 قالبًا، ومحرّر الشيفرة في المختبر، واستوديو مونو.',
+        ),
+      ]) +
       h(
         t('Browser compatibility', 'توافق المتصفحات'),
         t(

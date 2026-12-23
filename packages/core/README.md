@@ -6,7 +6,7 @@ Framework-independent HTML components, layout, themes, icons and typography by A
 
 ## Plain HTML
 
-Extract the [1.0.2 ZIP](https://mono-ui.arabdev.site/downloads/mono-ui-1.0.2.zip). Save this example beside its `css/`, `fonts/` and `js/` folders. The core CSS uses scoped classes, has no runtime dependencies and requests no fonts by itself. Link only the families you use.
+Extract the [1.0.2 ZIP](https://github.com/fut0r/Mono-UI/releases/download/v1.0.2/mono-ui-1.0.2.zip). Save this example beside its `css/`, `fonts/` and `js/` folders. The core CSS uses scoped classes, has no runtime dependencies and requests no fonts by itself. Link only the families you use.
 
 ```html
 <link rel="stylesheet" href="css/mono.css" />
@@ -22,13 +22,19 @@ Extract the [1.0.2 ZIP](https://mono-ui.arabdev.site/downloads/mono-ui-1.0.2.zip
 
 ## Install with npm
 
-For offline installation, save the [1.0.2 tarball](https://mono-ui.arabdev.site/downloads/arabdev-mono-ui-1.0.2.tgz) in your project and run
+Install [Mono UI 1.0.2 from npm](https://www.npmjs.com/package/@arabdev/mono-ui/v/1.0.2).
+
+```sh
+npm install @arabdev/mono-ui@1.0.2
+```
+
+For offline installation, save the [1.0.2 tarball](https://github.com/fut0r/Mono-UI/releases/download/v1.0.2/arabdev-mono-ui-1.0.2.tgz) in your project and run
 
 ```sh
 npm install ./arabdev-mono-ui-1.0.2.tgz
 ```
 
-For the earlier 1.0.1 registry release, use `npm install @arabdev/mono-ui@1.0.1`. Both versions support these imports with a bundler that handles CSS and WOFF2 files.
+Use these imports with a bundler that handles CSS and WOFF2 files.
 
 ```js
 import '@arabdev/mono-ui/css'
@@ -52,7 +58,7 @@ import '@arabdev/mono-ui/components/button'
 import '@arabdev/mono-ui/components/card'
 ```
 
-Load the foundation once. Use the final segment of the guide URL after `components/`. A component includes its internal parts, so `@arabdev/mono-ui/components/searchable-select` includes the search input and list of options. Import each separate control you add, such as a button that opens a dialog. Add `@arabdev/mono-ui/layout` for the grid and layout helpers. The eight group imports, including `@arabdev/mono-ui/components/actions`, remain available in both versions.
+Load the foundation once. Use the final segment of the guide URL after `components/`. A component includes its internal parts, so `@arabdev/mono-ui/components/searchable-select` includes the search input and list of options. Import each separate control you add, such as a button that opens a dialog. Add `@arabdev/mono-ui/layout` for the grid and layout helpers. The eight group imports, including `@arabdev/mono-ui/components/actions`, remain available.
 
 For self-hosted pages, load `css/foundation.min.css`, then the matching stylesheets from `css/components/`, such as `button.min.css` and `card.min.css`. The compiled ZIP also includes readable CSS and source maps.
 

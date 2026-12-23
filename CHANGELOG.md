@@ -1,7 +1,12 @@
 # Changelog
 
+- [1.0.2](https://github.com/fut0r/Mono-UI/releases/tag/v1.0.2) · Per-component styles for all 74 controls, fixes for searchable selects and trees, and eight runnable lesson projects.
+- [1.0.1](https://github.com/fut0r/Mono-UI/releases/tag/v1.0.1) · Project desk, table variants, improved menus, theme configuration migration and the first stable npm release.
+- [1.0.0](https://github.com/fut0r/Mono-UI/releases/tag/v1.0.0) · First stable HTML, CSS and JavaScript release with five themes, three densities and a bilingual documentation site.
+
 ## 1.0.2 · 22 December 2026
 
+- Published [1.0.2 on npm](https://www.npmjs.com/package/@arabdev/mono-ui/v/1.0.2) on 23 December. Verified both CDNs and updated the English and Arabic install instructions.
 - Added individual CSS entry points for 74 components. Existing group imports continue to work.
 - Fixed visibility, focus order and restoration of searchable selects. Tree items keep their names when expanded. Updated keyboard guidance for nested menus.
 - Added downloadable English and Arabic projects for plain HTML, React, Vue and Svelte, with build and deployment instructions.
@@ -10,7 +15,7 @@
 
 ## 1.0.1 · 22 December 2026
 
-- Released the project desk, component refinements, localized examples and Studio updates described below.
+- Added the bilingual project desk, striped tables, sticky headers, keyboard navigation improvements and separate icon downloads. Theme Studio reads v1 settings and exports v2.
 - Improved English and Arabic installation guidance and template descriptions.
 - Fixed the release source link in light and dark themes. Sandbox examples move focus when opened.
 - Updated the package guide, token count, favicon and deployment checks.
@@ -26,7 +31,7 @@ This local release candidate retains the published 1.0.0 downloads separately.
 - Theme Studio reads v1 configurations and exports v2. Use the current Studio to import v2. Typography Studio retains its own v1 format.
 - Added a favicon fallback and pinned formatting and static analysis tools. The default documentation origin is now the verified custom domain.
 
-## 1.0.0
+## 1.0.0 · 21 December 2026
 
 First stable release of the HTML, CSS and JavaScript toolkit. Public classes, entry points, data attributes, events and tokens follow the [API policy](CONTRIBUTING.md).
 

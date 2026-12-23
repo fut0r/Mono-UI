@@ -1,6 +1,6 @@
 // The downloadable build may be newer than the public registry and CDNs.
 // Advance this pin only with node tools/check-registry.mjs --promote.
-export const registryVersion = '1.0.1'
+export const registryVersion = '1.0.2'
 
 export function published(version) {
   return !version || version.includes('-') ? null : distribution(registryVersion)
