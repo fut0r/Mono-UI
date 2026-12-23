@@ -53,31 +53,69 @@ export function homepage(ar, version, components) {
       t('Choose a palette and export a theme.', 'اختر الألوان وصدّر المظهر.'),
     ],
   ]
+  const swatches = [
+    ['#4255cb', 'Indigo', 'نيلي'],
+    ['#1689ed', 'Blue', 'أزرق'],
+    ['#009688', 'Teal', 'أخضر مزرق'],
+    ['#ff9800', 'Orange', 'برتقالي'],
+    ['#e83868', 'Pink', 'وردي'],
+  ]
+  const format = [
+    ['bold', 'Bold', 'عريض'],
+    ['italic', 'Italic', 'مائل'],
+    ['underline', 'Underline', 'تحته خط'],
+  ]
+  const material = (name) =>
+    `<span class="mono-material mono-material-${name}" aria-hidden="true"></span>`
   return `<section id="intro" class="welcome" aria-labelledby="product-name">
+    <div class="identity">
     <button id="turn-mark" type="button" aria-label="${t('Turn the Mono UI logo', 'تدوير شعار مونو')}" >
       <span aria-hidden="true" class="folded-mark">
         <svg viewBox="0 0 176 150" fill="none" focusable="false">
           <defs>
-            <linearGradient id="ribbon" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#e3eeff"/></linearGradient>
-            <linearGradient id="reverse" x1="1" x2="0" y2="1"><stop stop-color="#9dcaff"/><stop offset="1" stop-color="#5184df"/></linearGradient>
+            <linearGradient id="ribbon" x2="0" y2="1">
+              <stop stop-color="var(--fold-light)"/><stop offset="1" stop-color="var(--fold-mid)"/>
+            </linearGradient>
+            <linearGradient id="reverse" x2=".94" y2=".4">
+              <stop stop-color="var(--fold-dark)"/><stop offset="1" stop-color="var(--mark-ink)"/>
+            </linearGradient>
           </defs>
-          <path fill="#3161be" d="M4 6h42l42 58 42-58h42v135l-6 5h-42V79l-42 59-30-42v45l-6 5H4z"/>
-          <path fill="url(#ribbon)" d="M4 6h42v134H4zM130 6h42v134h-42z"/>
-          <path fill="#7da9ed" d="M4 6l42 57v16L4 13zM172 6l-42 57v16l42-66z"/>
-          <path fill="url(#reverse)" d="M88 64l42-58h42L88 122 67 93z"/>
-          <path fill="#396dcc" d="M88 64l5-7 20 31-4 6-21-28z"/>
-          <path fill="#fff" d="M4 6h42l63 87-21 29z"/>
-          <path stroke="#fff" stroke-opacity=".75" d="M4 6h42l42 58 42-58h42M5 6l83 116 83-116"/>
+          <path fill="var(--fold-dark)" d="M4 7h42l42 58 42-58h42v132l-7 6h-40V81l-42 58-32-43v43l-6 6H4z"/>
+          <path fill="url(#reverse)" d="M4 7h42v132H4zM130 7h42v132h-42z"/>
+          <path fill="var(--fold-dark)" d="M4 7l42 58v18L4 13zM172 7l-42 58v18l42-70z"/>
+          <path fill="url(#ribbon)" d="M88 65l42-58h42L88 123 67 94z"/>
+          <path fill="var(--fold-dark)" opacity=".52" d="M88 65l6-8 21 29-6 8z"/>
+          <path fill="var(--mark-ink)" d="M4 7h42l63 87-21 29z"/>
+          <path stroke="white" stroke-opacity=".28" d="M4 7h42l42 58 42-58h42M5 7l83 116 83-116"/>
         </svg>
       </span>
     </button>
     <h1 id="product-name" dir="ltr">Mono UI</h1>
     <p>${t('A customizable UI toolkit for HTML, CSS and JavaScript.', 'مكتبة واجهات قابلة للتخصيص باستخدام <bdi>HTML وCSS وJavaScript</bdi>.')}</p>
-    <nav class="intro-links" aria-label="${t('Get started', 'ابدأ الآن')}">
-      <a href="${link('/overview/')}">${t('Documentation', 'التوثيق')}</a>
-      <a href="#demo">${t('Live demo', 'تجربة مباشرة')}</a>
-      <a href="https://github.com/fut0r/Mono-UI">GitHub</a>
+    <nav class="intro-links mono-app" aria-label="${t('Get started', 'ابدأ الآن')}">
+      <a class="mono-btn mono-raised mono-primary" href="${link('/overview/')}">${t('Documentation', 'التوثيق')}</a>
+      <a class="mono-btn mono-flat" href="#demo">${icon('play_arrow')}${t('Live demo', 'تجربة مباشرة')}</a>
+      <a class="mono-btn mono-flat" href="https://github.com/fut0r/Mono-UI">${icon('code')}GitHub</a>
     </nav>
+    </div>
+    <div class="mark-tools mono-app" role="group" aria-label="${t('Customize the logo and title', 'تخصيص الشعار والعنوان')}">
+      <div class="ink-tray mono-card" role="group" aria-label="${t('Logo color', 'لون الشعار')}">
+       ${swatches.map(([ink, en, a], i) => `<button type="button" style="--swatch:${ink}" data-ink="${ink}" title="${t(en, a)}" aria-label="${t(en, a)}" aria-pressed="${i === 0}">${material('check')}</button>`).join('')}
+      </div>
+      <label class="ink-picker mono-btn mono-fab" title="${t('Custom color', 'لون مخصّص')}">
+        ${icon('create')}<input type="color" id="custom-ink" value="${swatches[0][0]}" aria-label="${t('Custom logo color', 'لون مخصّص للشعار')}">
+      </label>
+      <div class="mark-scale">
+        <button class="mono-btn mono-icon-btn mono-minimal" type="button" id="shrink" aria-label="${t('Shrink logo', 'تصغير الشعار')}">${material('remove')}</button>
+        <input class="mono-range" id="mark-size" type="range" min="70" max="120" step="5" value="100" aria-label="${t('Logo size', 'حجم الشعار')}">
+        <button class="mono-btn mono-icon-btn mono-minimal" type="button" id="enlarge" aria-label="${t('Enlarge logo', 'تكبير الشعار')}">${icon('add')}</button>
+      </div>
+      <div class="title-tools mono-card" role="group" aria-label="${t('Title style', 'نمط العنوان')}">
+        ${format.map(([key, en, a]) => `<button class="mono-btn mono-icon-btn mono-minimal" type="button" data-title-style="${key}" aria-pressed="false" title="${t(en, a)}" aria-label="${t(en, a)}">${material('format_' + key)}</button>`).join('')}
+      </div>
+      <label class="mark-depth mono-switch">${icon('layers')}${t('Shadow', 'الظل')}<input type="checkbox" role="switch" id="mark-shadow" checked></label>
+      <button type="button" id="mark-reset" class="mono-btn mono-raised">${icon('refresh')}<span>${t('Reset', 'إعادة الضبط')}</span></button>
+    </div>
  </section>
  <section id="demo" tabindex="-1" aria-label="${t('Live demo', 'تجربة مباشرة')}">
   <div class="home-width home-demo">

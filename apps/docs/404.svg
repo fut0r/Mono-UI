@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="480" height="232" viewBox="0 0 120 58" shape-rendering="crispEdges">
+  <title>404 Not Found</title>
+  <desc>Two pixelated fours flank an old desktop computer with a sad blue screen.</desc>
+  <defs>
+    <path id="four" fill-rule="evenodd" d="M19 0h9v22h5v7h-5v9h-8v-9H0v-9h3v-4h3v-4h3V8h3V4h4V0zm1 8h-2v4h-3v4h-3v4H9v2h11z"/>
+    <path id="o" d="M1 0h3v1H1zm0 6h3v1H1zM0 1h1v5H0zm4 0h1v5H4z"/>
+    <path id="n" d="M0 0h1v1h1v1H1v5H0zm4 0h1v7H4V5H3V4h1zM2 2h1v2H2z"/>
+  </defs>
+  <g fill="#285cda">
+    <use href="#four" x="4" y="5"/><use href="#four" x="86" y="5"/>
+  </g>
+  <g fill="white">
+    <use href="#four" x="2" y="3"/><use href="#four" x="84" y="3"/>
+  </g>
+  <g transform="translate(40 1)">
+    <path fill="#285cda" d="M4 2h34v2h2v29h-2v2h-8v3h10v6H2v-6h10v-3H4v-2H2V4h2z"/>
+    <path fill="#fff" d="M2 0h34v2h2v29h-2v2H2v-2H0V2h2z"/>
+    <path fill="#92b7ff" d="M36 2h2v29h-2v2H2v-2h32v-2h2zM3 3h31v1H4v22H3z"/>
+    <path fill="#000" d="M5 4h28v1h1v20h-1v1H5v-1H4V5h1z"/>
+    <path fill="#1452d6" d="M7 6h24v1h1v16h-1v1H7v-1H6V7h1z"/>
+    <path fill="#347bfa" d="M7 6h24v1h-4v1h-6v1h-6v1h-4v1H8v2H6V7h1z"/>
+    <path fill="white" d="M12 10h3v5h-3zm11 0h3v5h-3zM14 20v-2h2v-1h6v1h2v2h2v2h-2v-1h-2v-2h-6v2h-2v1h-2v-2z"/>
+    <path fill="#000" d="M4 28h6v1H4zm22 0h2v1h-2zm3 0h2v1h-2zM7 33h24v3H7z"/>
+    <path fill="#347bfa" d="M32 28h2v2h-2zm-22 6h18v2H10z"/>
+    <path fill="white" d="M1 36h36v6H1z"/>
+    <path fill="#000" d="M4 38h2v2H4zm13 0h16v1H17zm12 2h4v1h-4z"/>
+    <path fill="#92b7ff" d="M1 41h36v1H1z"/>
+  </g>
+  <g fill="#72a9ff" transform="translate(27 51)">
+    <use href="#n"/>
+    <use href="#o" x="8"/>
+    <path d="M16 0h5v1h-2v6h-1V1h-2zM29 0h5v1h-4v2h3v1h-3v3h-1z"/>
+    <use href="#o" x="37"/>
+    <path d="M45 0h1v6h-1zm4 0h1v6h-1zm-3 6h3v1h-3z"/>
+    <use href="#n" x="53"/>
+    <path d="M61 0h4v1h-3v5h3v1h-4zm4 1h1v5h-1z"/>
+  </g>
+</svg>

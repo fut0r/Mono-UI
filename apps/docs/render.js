@@ -85,7 +85,7 @@ export function renderDocs(options) {
       const path = u(route)
       if (destinations.has(path)) throw Error('Duplicate page ' + path)
       destinations.add(path)
-      const alternate = route === '/404.html' ? undefined : ar ? route : '/ar' + route
+      const alternate = ar ? route : '/ar' + route
       const useContents =
         !extra.home &&
         !['/typography/', '/templates/', '/licenses/', '/studio/', '/studio/theme/'].includes(route)
@@ -188,13 +188,6 @@ export function renderDocs(options) {
         { section: '/learn/', pageScript: 'playground' },
       )
     })
-    if (!ar)
-      page(
-        '/404.html',
-        'Page not found',
-        'This documentation page could not be found.',
-        '<a class="action" href="/">Return home</a><button class="type-mark" data-proof="folio" aria-label="Inspect a loose page">[ 404 ]</button>',
-      )
     const search = [
       ...Object.values(nav)
         .flat()
@@ -252,7 +245,10 @@ export function renderDocs(options) {
   for (const file of [
     'icons/LICENSE',
     'mark.svg',
-    'control-sheet.svg',
+    '404.html',
+    '404.svg',
+    '404.css',
+    '404.js',
     'docs.css',
     'docs.js',
     'theme.js',

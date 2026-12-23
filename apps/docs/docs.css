@@ -1375,13 +1375,6 @@ li code {
 .crumbs {
   overflow-wrap: anywhere;
 }
-.type-mark {
-  font:
-    14px/1.6 'Roboto Mono',
-    monospace;
-  color: var(--muted);
-  padding: 10px;
-}
 .proof-dialog :is(.action, input, button) {
   font-family: inherit;
 }

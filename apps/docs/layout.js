@@ -124,6 +124,7 @@ export function layout({
     ? `<nav class="tabs" aria-label="${t('Typography', 'الخطوط')}">${tabs.map(([label, href, translated]) => `<a href="${url(href)}"${current === href ? ' aria-current="page"' : ''}>${ar ? translated : label}</a>`).join('')}</nav>`
     : subnav
   const extraStyles = [
+    ...(home ? ['icons/material/index'] : []),
     ...(studio ? ['studio'] : []),
     ...(pageScript === 'playground' ? ['workbench'] : []),
     ...(style ? [style] : []),

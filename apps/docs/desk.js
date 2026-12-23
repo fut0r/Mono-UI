@@ -150,3 +150,55 @@ mark.addEventListener('click', () => {
     { duration: 860, easing: 'ease-in-out' },
   )
 })
+
+const intro = document.querySelector('#intro')
+const title = intro.querySelector('h1')
+const palette = intro.querySelectorAll('[data-ink]')
+const customInk = intro.querySelector('#custom-ink')
+const size = intro.querySelector('#mark-size')
+const shadow = intro.querySelector('#mark-shadow')
+const styles = intro.querySelectorAll('[data-title-style]')
+function tint(ink) {
+  intro.style.setProperty('--mark-ink', ink)
+  for (const swatch of palette) swatch.setAttribute('aria-pressed', String(swatch.dataset.ink === ink))
+  customInk.value = ink
+}
+function resizeMark() {
+  mark.style.setProperty('--mark-scale', String(size.valueAsNumber / 100))
+  size.setAttribute('aria-valuetext', size.value + '%')
+  size.style.setProperty(
+    '--progress',
+    ((size.valueAsNumber - Number(size.min)) / (Number(size.max) - Number(size.min))) * 100 + '%',
+  )
+}
+for (const swatch of palette) swatch.onclick = () => tint(swatch.dataset.ink)
+customInk.oninput = () => tint(customInk.value)
+size.oninput = resizeMark
+intro.querySelector('#shrink').onclick = () => {
+  size.stepDown()
+  resizeMark()
+}
+intro.querySelector('#enlarge').onclick = () => {
+  size.stepUp()
+  resizeMark()
+}
+shadow.onchange = () => mark.classList.toggle('flat', !shadow.checked)
+for (const button of styles) {
+  button.onclick = () => {
+    const pressed = title.classList.toggle('title-' + button.dataset.titleStyle)
+    button.setAttribute('aria-pressed', String(pressed))
+  }
+}
+function resetMark() {
+  tint(palette[0].dataset.ink)
+  size.value = size.defaultValue
+  resizeMark()
+  shadow.checked = true
+  mark.classList.remove('flat', 'lit')
+  for (const button of styles) {
+    title.classList.remove('title-' + button.dataset.titleStyle)
+    button.setAttribute('aria-pressed', 'false')
+  }
+}
+intro.querySelector('#mark-reset').onclick = resetMark
+resetMark()

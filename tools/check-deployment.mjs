@@ -29,7 +29,9 @@ assert.equal(redirect.headers.get('location'), site.origin + '/ar/typography/?fa
 assert.equal(home.headers.get('x-content-type-options'), 'nosniff')
 assert.ok(home.headers.get('cache-control'))
 assert.match(home.headers.get('content-security-policy') || '', /frame-ancestors 'self'/)
-assert.equal((await fetch(new URL('/no-such-mono-guide/', site))).status, 404)
+const missing = await fetch(new URL('/no-such-mono-guide/nested/', site))
+assert.equal(missing.status, 404)
+assert.equal(sha(await missing.text()), sha(readFileSync('site/404.html')), 'Different 404 document')
 const queue = readdirSync('site/downloads')
   .filter((f) => f !== 'index.html')
   .map((f) => 'downloads/' + f)
@@ -41,7 +43,9 @@ queue.push(
   'robots.txt',
   'brand/brand.zip',
   'favicon.ico',
-  'control-sheet.svg',
+  '404.svg',
+  '404.css',
+  '404.js',
   'stakeholder.svg',
   'desk.js',
   'home.css',
