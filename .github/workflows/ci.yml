@@ -18,7 +18,8 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npx playwright install chromium firefox webkit
-      - run: npm test
+      - name: Check formatting, lint, build, validate packages and run browser tests
+        run: npm test
       - run: npm audit --audit-level=high
       - run: npm run archive:site
       - name: Rebuild from the distributed source and compare checksums

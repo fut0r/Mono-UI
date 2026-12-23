@@ -18,20 +18,20 @@ The normal-style WOFF2 files are unmodified subsets served by the [Google Fonts 
 
 Keep the license file and attribution with each redistributed family. The licenses are in the individual font folders under `packages/fonts/` in source and `fonts/` in the compiled distribution. The accompanying `sources.json` records the CSS queries, Google Fonts release identifiers, download URLs and SHA-256 checksums. Lato also includes its upstream `FONTLOG.txt`.
 
-| Family and source | Font version | Designer | License and file |
-| --- | --- | --- | --- |
-| [Roboto](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/roboto) | 3.015 | Christian Robertson, ParaType, Font Bureau | SIL OFL 1.1 · `roboto/OFL.txt` |
-| [Roboto Condensed](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotocondensed) | 3.008 | Christian Robertson | SIL OFL 1.1 · `roboto-condensed/OFL.txt` |
-| [Roboto Slab](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/robotoslab) | 2.002 | Christian Robertson | Apache 2.0 · `roboto-slab/LICENSE.txt` |
-| [Roboto Mono](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotomono) | 3.001 | Christian Robertson | SIL OFL 1.1 · `roboto-mono/OFL.txt` |
-| [Open Sans](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/opensans) | 3.003 | Steve Matteson | SIL OFL 1.1 · `open-sans/OFL.txt` |
-| [Lato](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/lato) | 1.104 | Łukasz Dziedzic | SIL OFL 1.1 · `lato/OFL.txt` |
-| [Source Sans 3](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourcesans3) | 3.052 | Paul D. Hunt | SIL OFL 1.1 · `source-sans-3/OFL.txt` |
-| [Noto Sans](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans) | 2.015 | Google | SIL OFL 1.1 · `noto-sans/OFL.txt` |
-| [Noto Sans Arabic](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansarabic) | 2.012 | Google | SIL OFL 1.1 · `noto-sans-arabic/OFL.txt` |
-| [Special Elite](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/specialelite) | 1.001 | Astigmatic | Apache 2.0 · `special-elite/LICENSE.txt` |
-| [Alexandria](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/alexandria) | 5.100 | Mohamed Gaber, Julieta Ulanovsky | SIL OFL 1.1 · `alexandria/OFL.txt` |
-| [Tajawal](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/tajawal) | 1.700 | Boutros Fonts, Mourad Boutros, Soulaf Khalifeh | SIL OFL 1.1 · `tajawal/OFL.txt` |
+| Family and source                                                                                                     | Font version | Designer                                       | License and file                         |
+| --------------------------------------------------------------------------------------------------------------------- | ------------ | ---------------------------------------------- | ---------------------------------------- |
+| [Roboto](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/roboto)                    | 3.015        | Christian Robertson, ParaType, Font Bureau     | SIL OFL 1.1 · `roboto/OFL.txt`           |
+| [Roboto Condensed](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotocondensed) | 3.008        | Christian Robertson                            | SIL OFL 1.1 · `roboto-condensed/OFL.txt` |
+| [Roboto Slab](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/robotoslab)        | 2.002        | Christian Robertson                            | Apache 2.0 · `roboto-slab/LICENSE.txt`   |
+| [Roboto Mono](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/robotomono)           | 3.001        | Christian Robertson                            | SIL OFL 1.1 · `roboto-mono/OFL.txt`      |
+| [Open Sans](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/opensans)               | 3.003        | Steve Matteson                                 | SIL OFL 1.1 · `open-sans/OFL.txt`        |
+| [Lato](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/lato)                        | 1.104        | Łukasz Dziedzic                                | SIL OFL 1.1 · `lato/OFL.txt`             |
+| [Source Sans 3](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/sourcesans3)        | 3.052        | Paul D. Hunt                                   | SIL OFL 1.1 · `source-sans-3/OFL.txt`    |
+| [Noto Sans](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosans)               | 2.015        | Google                                         | SIL OFL 1.1 · `noto-sans/OFL.txt`        |
+| [Noto Sans Arabic](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/notosansarabic)  | 2.012        | Google                                         | SIL OFL 1.1 · `noto-sans-arabic/OFL.txt` |
+| [Special Elite](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/apache/specialelite)    | 1.001        | Astigmatic                                     | Apache 2.0 · `special-elite/LICENSE.txt` |
+| [Alexandria](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/alexandria)            | 5.100        | Mohamed Gaber, Julieta Ulanovsky               | SIL OFL 1.1 · `alexandria/OFL.txt`       |
+| [Tajawal](https://github.com/google/fonts/tree/ba5b6e57f9ba58c967fbe54dafb5eaa12fcc77c9/ofl/tajawal)                  | 1.700        | Boutros Fonts, Mourad Boutros, Soulaf Khalifeh | SIL OFL 1.1 · `tajawal/OFL.txt`          |
 
 ### Font copyright notices
 

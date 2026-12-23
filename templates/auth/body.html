@@ -2,7 +2,10 @@
   <section class="brand">
     <h1 class="mono-display-2">Shelf</h1>
     <p class="mono-headline">Your reading room</p>
-    <p>Try this local demo with the reader alias <strong>maple</strong> and code <strong>2486</strong>. Use fictional details only.</p>
+    <p>
+      Try this local demo with the reader alias <strong>maple</strong> and code <strong>2486</strong>.
+      Use fictional details only.
+    </p>
   </section>
   <section class="access">
     <div id="entry">
@@ -12,12 +15,31 @@
       </div>
       <h2 class="mono-headline" id="heading">Welcome back</h2>
       <form autocomplete="off">
-        <label>Reader alias
-          <input class="mono-input" id="alias" required pattern="[a-zA-Z0-9]{3,18}" maxlength="18" autocomplete="off" aria-describedby="alias-help">
+        <label
+          >Reader alias
+          <input
+            class="mono-input"
+            id="alias"
+            required
+            pattern="[a-zA-Z0-9]{3,18}"
+            maxlength="18"
+            autocomplete="off"
+            aria-describedby="alias-help"
+          />
         </label>
         <small id="alias-help">Use 3–18 letters or digits.</small>
-        <label>Public demo code
-          <input class="mono-input" id="pin" required inputmode="numeric" pattern="[0-9]{4}" maxlength="4" autocomplete="off" aria-describedby="pin-help">
+        <label
+          >Public demo code
+          <input
+            class="mono-input"
+            id="pin"
+            required
+            inputmode="numeric"
+            pattern="[0-9]{4}"
+            maxlength="4"
+            autocomplete="off"
+            aria-describedby="pin-help"
+          />
         </label>
         <small id="pin-help">Enter 2486. Never enter a real password.</small>
         <p id="error" role="alert"></p>
@@ -27,7 +49,10 @@
     <div id="room" hidden>
       <h2 class="mono-headline" tabindex="-1"></h2>
       <h3 class="mono-title">Your reading list</h3>
-      <ul><li>The Lighthouse Atlas</li><li>Notes on a Railway Map</li></ul>
+      <ul>
+        <li>The Lighthouse Atlas</li>
+        <li>Notes on a Railway Map</li>
+      </ul>
       <button class="mono-btn mono-outlined" id="leave">Sign out</button>
     </div>
   </section>

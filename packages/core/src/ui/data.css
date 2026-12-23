@@ -1,105 +1,320 @@
 @layer mono.components {
-  .mono-responsive-table { max-inline-size:100%;overflow-x:auto }
+  .mono-responsive-table {
+    max-inline-size: 100%;
+    overflow: auto;
+    overscroll-behavior-inline: contain;
+  }
+  .mono-responsive-table:focus-visible {
+    outline-offset: -3px;
+  }
   .mono-table {
-    border-collapse:collapse;
-    inline-size:100%;
-    font-size:.875rem;
-    text-align:start;
-    color:var(--mono-text);
-    background:var(--mono-surface);
+    border-collapse: collapse;
+    inline-size: 100%;
+    font-size: 0.875rem;
+    text-align: start;
+    color: var(--mono-text);
+    background: var(--mono-surface);
   }
-  .mono-table :is(th,td,caption) {
-    text-align:start;
-    padding:var(--mono-table-padding,calc(var(--mono-spacing)*1.5) calc(var(--mono-spacing)*2));
-    border-block-end:var(--mono-border-width) solid var(--mono-border);
-    vertical-align:middle;
+  .mono-table :is(th, td, caption) {
+    text-align: start;
+    padding: var(
+      --mono-table-padding,
+      calc(var(--mono-spacing) * var(--mono-row-padding-scale)) calc(var(--mono-spacing) * 2)
+    );
+    border-block-end: var(--mono-border-width) solid var(--mono-border);
+    vertical-align: middle;
   }
-  .mono-table caption {font-size:1rem;font-weight:500}
-  .mono-table th {font-weight:500;font-size:.8125rem;color:var(--mono-muted)}
-  .mono-table tbody tr:is(:hover,:focus-within),.mono-table.mono-striped tbody tr:nth-child(even) {background:var(--mono-hover)}
-  .mono-table tbody tr[aria-selected=true] {background:color-mix(in srgb,var(--mono-primary) 13%,var(--mono-surface))}
-  .mono-table .mono-number {text-align:end;font-variant-numeric:tabular-nums}
-  .mono-table [data-mono-sort] button {background:none;color:inherit;font:inherit;cursor:pointer;border:none;min-block-size:28px;padding:0}
-  .mono-table [aria-sort] button {color:var(--mono-primary)}
-  /* aria-sort conveys the direction. Keep the button's name stable. */
-  .mono-table :is([aria-sort=ascending],[aria-sort=descending]) button::after {
-    content:"";
-    display:inline-block;
-    margin-inline-start:.6em;
-    vertical-align:middle;
-    inline-size:.48em;
-    block-size:.48em;
-    border-top:2px solid currentColor;
-    border-right:2px solid currentColor;
-    transform:rotate(-45deg);
+  .mono-table caption {
+    font-size: 1rem;
+    font-weight: 500;
   }
-  .mono-table [aria-sort=descending] button::after {transform:rotate(135deg)}
-  .mono-list,.mono-list-group,.mono-tree,.mono-tree [role=group] {padding:0;margin:0;list-style:none}
-  .mono-list-group {background:var(--mono-surface);border:var(--mono-border-width) solid var(--mono-border);border-radius:var(--mono-radius)}
-  .mono-list > li,.mono-list-group > * {
-    display:flex;
-    gap:calc(var(--mono-spacing)*1.5);
-    min-block-size:var(--mono-control-height);
-    box-sizing:border-box;
-    padding:var(--mono-spacing) calc(var(--mono-spacing)*2);
-    align-items:center;
-    color:var(--mono-text);
-    text-decoration:none;
-    overflow-wrap:anywhere;
+  .mono-table th {
+    font-weight: 500;
+    font-size: 0.8125rem;
+    color: var(--mono-muted);
   }
-  .mono-list-group > * + * {border-block-start:var(--mono-border-width) solid var(--mono-border)}
-  .mono-list-group > a:is(:hover,[aria-current=page]) {background:var(--mono-hover);color:var(--mono-primary)}
-  .mono-avatar,.mono-label,.mono-badge,.mono-chip {
-    display:inline-flex;
-    box-sizing:border-box;
-    align-items:center;
-    justify-content:center;
-    vertical-align:middle;
-    font-size:.8125rem;
-    font-weight:500;
-    color:var(--mono-on-primary);
-    background:var(--mono-accent,var(--mono-primary));
+  .mono-table.mono-bordered :is(th, td) {
+    border: var(--mono-border-width) solid var(--mono-border);
   }
-  .mono-avatar {inline-size:var(--mono-avatar-size,40px);block-size:var(--mono-avatar-size,40px);border-radius:50%;object-fit:cover;font-size:.9375rem;flex:none}
-  .mono-badge {min-inline-size:20px;min-block-size:20px;padding-inline:6px;border-radius:10px;font-variant-numeric:tabular-nums}
-  .mono-label {padding:2px 6px;border-radius:var(--mono-radius)}
+  .mono-table:is(.mono-bordered, .mono-sticky) thead th {
+    background: var(--mono-table-header-background, var(--mono-surface-inset));
+    color: var(--mono-text);
+  }
+  .mono-table.mono-sticky thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    box-shadow: 0 var(--mono-border-width) var(--mono-border);
+  }
+  .mono-table.mono-striped tbody tr:nth-child(even) {
+    background: var(--mono-surface-inset);
+  }
+  .mono-table tbody tr:is(:hover, :focus-within) {
+    background: var(--mono-hover);
+  }
+  .mono-table tbody tr[aria-selected='true'] {
+    background: color-mix(in srgb, var(--mono-primary) 13%, var(--mono-surface));
+  }
+  .mono-table tbody tr[aria-selected='true'] > :first-child {
+    position: relative;
+    font-weight: 500;
+  }
+  .mono-table tbody tr[aria-selected='true'] > :first-child::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    border-inline-start: 3px solid var(--mono-primary);
+  }
+  .mono-table[aria-busy='true'] {
+    cursor: progress;
+  }
+  .mono-table .mono-number {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+  .mono-table [data-mono-sort] button {
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    border: none;
+    min-block-size: 24px;
+    padding: 0;
+    text-align: inherit;
+  }
+  .mono-table [data-mono-sort] button:is(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+    opacity: var(--mono-disabled-opacity);
+  }
+  .mono-table [data-mono-sort] button:hover:not(:disabled, [aria-disabled='true']) {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .mono-table [aria-sort] button {
+    color: var(--mono-primary);
+  }
+  /* Reserve indicator space so sorting does not shift adjacent columns. */
+  .mono-table [data-mono-sort] button::after {
+    content: '';
+    display: inline-block;
+    margin-inline-start: 0.6em;
+    vertical-align: middle;
+    inline-size: 0.48em;
+    block-size: 0.48em;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+    transform: rotate(-45deg);
+    visibility: hidden;
+  }
+  .mono-table :is([aria-sort='ascending'], [aria-sort='descending']) button::after {
+    visibility: visible;
+  }
+  .mono-table [data-mono-sort]:not([aria-sort]) button:is(:hover, :focus-visible)::after {
+    visibility: visible;
+    opacity: 0.65;
+  }
+  .mono-table [aria-sort='descending'] button::after {
+    transform: rotate(135deg);
+  }
+  .mono-list,
+  .mono-list-group,
+  .mono-tree,
+  .mono-tree [role='group'] {
+    padding: 0;
+    margin: 0;
+    list-style: none;
+  }
+  .mono-list-group {
+    background: var(--mono-surface);
+    border: var(--mono-border-width) solid var(--mono-border);
+    border-radius: var(--mono-radius);
+  }
+  .mono-list > li,
+  .mono-list-group > * {
+    display: flex;
+    gap: calc(var(--mono-spacing) * 1.5);
+    min-block-size: var(--mono-control-height);
+    box-sizing: border-box;
+    padding: var(--mono-spacing) calc(var(--mono-spacing) * 2);
+    align-items: center;
+    color: var(--mono-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .mono-list-group > * + * {
+    border-block-start: var(--mono-border-width) solid var(--mono-border);
+  }
+  .mono-list-group > a:is(:hover, [aria-current='page']) {
+    background: var(--mono-hover);
+    color: var(--mono-primary);
+  }
+  .mono-list-group > [aria-current='page'] {
+    border-inline-start: 3px solid currentColor;
+    font-weight: 500;
+  }
+  .mono-avatar,
+  .mono-label,
+  .mono-badge,
   .mono-chip {
-    gap:var(--mono-spacing);
-    padding:4px 12px;
-    min-block-size:32px;
-    background:var(--mono-hover);
-    color:var(--mono-text);
-    border:1px solid transparent;
-    border-radius:16px;
+    display: inline-flex;
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    max-inline-size: 100%;
+    overflow-wrap: anywhere;
+    font-size: 0.8125rem;
+    font-weight: 500;
+    color: var(--mono-on-primary);
+    background: var(--mono-accent, var(--mono-primary));
   }
-  button.mono-chip {cursor:pointer}
-  button.mono-chip:hover {border-color:var(--mono-primary)}
-  button.mono-chip[aria-pressed=true] {
-    background:var(--mono-primary);
-    color:var(--mono-on-primary);
-    text-decoration:underline;
-    text-underline-offset:.18em;
+  .mono-avatar {
+    inline-size: var(--mono-avatar-size, 40px);
+    block-size: var(--mono-avatar-size, 40px);
+    border-radius: 50%;
+    object-fit: cover;
+    font-size: 0.9375rem;
+    flex: none;
   }
-  .mono-tree {font-size:.875rem;color:var(--mono-text);padding-inline-start:0;overflow-wrap:anywhere}
-  .mono-tree,.mono-tree [role=group] {list-style:none}
-  .mono-tree [role=group] {padding-inline-start:calc(2*var(--mono-spacing))}
-  .mono-tree [role=treeitem] {outline:none}
-  .mono-tree [role=treeitem] > span {
-    display:flex;
-    align-items:center;
-    min-block-size:32px;
-    cursor:pointer;
-    padding:calc(var(--mono-spacing)*.75) var(--mono-spacing);
-    border-radius:var(--mono-radius);
+  .mono-badge {
+    min-inline-size: 20px;
+    min-block-size: 20px;
+    padding-inline: 6px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
   }
-  .mono-tree [role=treeitem] > span::before {content:"";flex:none;box-sizing:border-box;inline-size:8px;margin-inline-end:10px}
-  .mono-tree [aria-expanded=false] > span::before {border-block:5px solid transparent;border-inline-start:7px solid}
-  .mono-tree [aria-expanded=true] > span::before {border-inline:5px solid transparent;border-block-start:7px solid}
-  .mono-tree [aria-disabled=true] > span {color:var(--mono-muted);cursor:default}
-  .mono-tree [role=treeitem] > span:hover {background:var(--mono-hover)}
-  .mono-tree [role=treeitem]:focus-visible > span {outline:var(--mono-focus-width) solid var(--mono-primary);outline-offset:-3px}
-  .mono-tree [aria-selected=true] > span {background:var(--mono-hover);font-weight:500;color:var(--mono-primary)}
-  .mono-description-list {display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:var(--mono-spacing) calc(var(--mono-spacing)*2);margin:0;overflow-wrap:anywhere}
-  .mono-description-list dt {color:var(--mono-muted)}
-  .mono-description-list dd {margin:0;color:var(--mono-text)}
+  .mono-label {
+    padding: 2px 6px;
+    border-radius: var(--mono-radius);
+  }
+  .mono-chip {
+    gap: var(--mono-spacing);
+    padding: 4px 12px;
+    min-block-size: 32px;
+    background: var(--mono-hover);
+    color: var(--mono-text);
+    border: 1px solid transparent;
+    border-radius: 16px;
+  }
+  button.mono-chip {
+    cursor: pointer;
+  }
+  button.mono-chip:hover:not(:disabled, [aria-disabled='true']) {
+    border-color: var(--mono-primary);
+  }
+  button.mono-chip:is(:disabled, [aria-disabled='true']) {
+    cursor: not-allowed;
+    opacity: var(--mono-disabled-opacity);
+  }
+  button.mono-chip[aria-pressed='true'] {
+    background: var(--mono-primary);
+    color: var(--mono-on-primary);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+  .mono-tree {
+    font-size: 0.875rem;
+    color: var(--mono-text);
+    padding-inline-start: 0;
+    overflow-wrap: anywhere;
+  }
+  .mono-tree,
+  .mono-tree [role='group'] {
+    list-style: none;
+  }
+  .mono-tree [role='group'] {
+    padding-inline-start: var(--mono-tree-indent, calc(2 * var(--mono-spacing)));
+  }
+  .mono-tree.mono-guides [role='group'] {
+    margin-inline-start: calc(var(--mono-spacing) + 4px);
+    padding-inline-start: max(
+      2px,
+      calc(var(--mono-tree-indent, var(--mono-spacing) * 2) - var(--mono-spacing))
+    );
+    border-inline-start: var(--mono-border-width) solid var(--mono-border);
+  }
+  .mono-tree [role='treeitem'] {
+    outline: none;
+  }
+  .mono-tree [role='treeitem'] > span {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--mono-tree-row-height, var(--mono-control-height));
+    box-sizing: border-box;
+    cursor: pointer;
+    padding: calc(var(--mono-spacing) * 0.5) var(--mono-spacing);
+    border-radius: var(--mono-radius);
+  }
+  .mono-tree [role='treeitem'] > span::before {
+    content: '';
+    flex: none;
+    box-sizing: border-box;
+    inline-size: 8px;
+    margin-inline-end: 10px;
+  }
+  .mono-tree [aria-expanded='false'] > span::before {
+    border-block: 5px solid transparent;
+    border-inline-start: 7px solid;
+  }
+  .mono-tree [aria-expanded='true'] > span::before {
+    border-inline: 5px solid transparent;
+    border-block-start: 7px solid;
+  }
+  .mono-tree [aria-disabled='true'] > span {
+    color: var(--mono-muted);
+    cursor: default;
+  }
+  .mono-tree [role='treeitem']:not([aria-disabled='true']) > span:hover {
+    background: var(--mono-hover);
+  }
+  .mono-tree [role='treeitem']:focus-visible > span {
+    outline: var(--mono-focus-width) solid var(--mono-primary);
+    outline-offset: -3px;
+  }
+  .mono-tree [aria-selected='true'] > span {
+    background: var(--mono-primary);
+    color: var(--mono-on-primary);
+    font-weight: 500;
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .mono-tree [aria-selected='true']:focus-visible > span {
+    outline-color: var(--mono-on-primary);
+  }
+  .mono-tree [role='treeitem'][aria-selected='true'] > span:hover {
+    background: var(--mono-primary);
+  }
+  .mono-tree [role='treeitem'] > span > svg {
+    inline-size: var(--mono-icon-size);
+    block-size: var(--mono-icon-size);
+    margin-inline-end: var(--mono-spacing);
+    flex: none;
+    fill: currentColor;
+  }
+  .mono-description-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+    gap: var(--mono-spacing) calc(var(--mono-spacing) * 2);
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+  .mono-description-list dt {
+    color: var(--mono-muted);
+  }
+  .mono-description-list dd {
+    margin: 0;
+    color: var(--mono-text);
+  }
+  @media (pointer: coarse) {
+    .mono-tree [role='treeitem'] > span,
+    button.mono-chip {
+      min-block-size: max(40px, var(--mono-control-height));
+    }
+  }
+  @media (forced-colors: active) {
+    .mono-tree [role='treeitem'][aria-selected='true'] > span {
+      border: 2px solid Highlight;
+    }
+  }
 }

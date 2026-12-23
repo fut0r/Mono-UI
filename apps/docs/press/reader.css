@@ -1,0 +1,150 @@
+* {
+  box-sizing: border-box;
+}
+body {
+  margin: 0;
+  color: #282620;
+  background: #d6d3c9;
+  font:
+    18px/1.6 'Special Elite',
+    monospace;
+}
+main {
+  max-width: 45rem;
+  margin: 3vw auto;
+  padding: clamp(18px, 5vw, 62px);
+  background: #fbf5e6;
+  box-shadow: 0 3px 12px #35271040;
+  overflow-wrap: anywhere;
+}
+a,
+.stamp {
+  color: #842b24;
+}
+header,
+footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  border-block: 1px solid;
+  padding-block: 10px;
+  font-size: 16px;
+}
+footer {
+  margin-top: 28px;
+}
+h1 {
+  font-size: clamp(30px, 6vw, 46px);
+  margin: 0.75em 0 0;
+  line-height: 1.2;
+}
+h1,
+h2,
+h3 {
+  font-weight: 400;
+}
+h2 {
+  font-size: 24px;
+  margin: 24px 0 10px;
+}
+.stamp {
+  margin: 8px 0 24px;
+}
+ol {
+  max-width: 19em;
+  padding: 0;
+  list-style: none;
+}
+li {
+  display: flex;
+  justify-content: space-between;
+  letter-spacing: 0.45em;
+  border-bottom: 1px dashed;
+  padding: 5px;
+}
+b {
+  color: #842b24;
+}
+section {
+  background: #202c29;
+  color: #e1f2d8;
+  padding: 18px;
+  box-shadow: inset 0 0 0 4px #46554e;
+}
+section h2 {
+  margin-top: 0;
+}
+#transcript {
+  white-space: pre-wrap;
+  max-height: 13rem;
+  overflow: auto;
+  margin-block: 12px;
+}
+#transcript p {
+  margin-block: 8px;
+}
+form,
+#commands {
+  display: flex;
+  gap: 6px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+input,
+button,
+code,
+.mono-app,
+.mono-app .mono-btn {
+  font: inherit;
+}
+input {
+  min-width: 7em;
+  flex: 1;
+  padding: 6px;
+  background: #fffdf3;
+  border: 0;
+}
+button {
+  border: 1px solid currentColor;
+  background: transparent;
+  color: inherit;
+  padding: 7px;
+  cursor: pointer;
+  min-height: 42px;
+}
+button:hover {
+  color: #202c29;
+  background: #e1f2d8;
+}
+#commands {
+  margin-top: 12px;
+  font-size: 16px;
+}
+:focus-visible {
+  outline: 3px solid #165985;
+  outline-offset: 3px;
+}
+section :focus-visible {
+  outline-color: #ffd482;
+}
+[hidden] {
+  display: none;
+}
+[data-mono-theme='archive'] {
+  --mono-primary: #842b24;
+  --mono-on-primary: #fff;
+  --mono-background: #f2ead6;
+  --mono-text: #282620;
+  --mono-surface: #fffaf0;
+  --mono-border: #877b68;
+  --mono-hover: #e7dcc4;
+  --mono-muted: #574e41;
+  --mono-radius: 2px;
+  --mono-font-family: 'Special Elite', monospace;
+  color-scheme: light;
+  font-family: var(--mono-font-family);
+  color: var(--mono-text);
+  background: var(--mono-background);
+  padding: 16px;
+}

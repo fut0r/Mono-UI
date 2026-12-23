@@ -6,7 +6,7 @@ let serial = 0
 export function idFor(el) {
   if (!el.id) {
     let id
-    do id = 'mono-' + (++serial)
+    do id = 'mono-' + ++serial
     while (el.getRootNode().getElementById?.(id))
     el.id = id
   }
@@ -14,8 +14,9 @@ export function idFor(el) {
 }
 
 export const target = (el, key) => el.getRootNode().getElementById?.(el.dataset[key])
-export const enabled = el => el && !el.matches(':disabled,[aria-disabled=true],[hidden]')
-export const rtl = el => el.ownerDocument.defaultView.getComputedStyle(el).direction === 'rtl'
+export const enabled = (el) =>
+  el && !el.matches(':disabled,[aria-disabled=true],[aria-busy=true],[hidden],[inert]')
+export const rtl = (el) => el.ownerDocument.defaultView.getComputedStyle(el).direction === 'rtl'
 
 export function move(items, current, key, horizontal = false, reverse = false) {
   if (!items.length) return
@@ -41,7 +42,9 @@ export class Controller {
     this.life = new this.win.AbortController()
     group.set(new.target, this)
     instances.set(el, group)
-    try { this.connect() } catch (error) {
+    try {
+      this.connect()
+    } catch (error) {
       this.life.abort()
       group.delete(new.target)
       throw error
@@ -51,9 +54,14 @@ export class Controller {
     node.addEventListener(name, handler, { signal: this.life.signal, ...options })
   }
   emit(name, detail = {}, cancelable = false) {
-    return this.el.dispatchEvent(new this.win.CustomEvent('mono:' + name, {
-      bubbles: true, composed: true, cancelable, detail
-    }))
+    return this.el.dispatchEvent(
+      new this.win.CustomEvent('mono:' + name, {
+        bubbles: true,
+        composed: true,
+        cancelable,
+        detail,
+      }),
+    )
   }
   dispose() {
     if (this.life.signal.aborted) return
@@ -64,7 +72,7 @@ export class Controller {
 }
 
 export function dispose(root = document) {
-  const release = el => instances.get(el)?.forEach(instance => instance.dispose())
+  const release = (el) => instances.get(el)?.forEach((instance) => instance.dispose())
   // Snapshot descendants before a component removes its generated controls.
   const descendants = root.querySelectorAll('*')
   release(root)

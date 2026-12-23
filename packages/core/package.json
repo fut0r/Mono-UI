@@ -1,8 +1,8 @@
 {
   "name": "@arabdev/mono-ui",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Framework-independent components, layouts, themes, icons and self-hosted fonts for Mono UI",
-  "homepage": "https://arabdev-mono-ui.netlify.app/",
+  "homepage": "https://mono-ui.arabdev.site/",
   "author": "ArabDev",
   "license": "MIT",
   "type": "module",
@@ -25,8 +25,32 @@
     "./icons/*": "./icons/*/index.css",
     "./icons/catalog.json": "./icons/catalog.json"
   },
-  "files": ["css", "js", "tokens.json", "fonts", "icons", "themes", "examples", "THIRD_PARTY_NOTICES.md", "integrity.json"],
-  "sideEffects": ["**/*.css","./js/mono.js","./js/mono.min.js"],
-  "publishConfig":{"access":"public"},
-  "keywords": ["css","components","typography","material","rtl","themes","icons"]
+  "files": [
+    "css",
+    "js",
+    "tokens.json",
+    "fonts",
+    "icons",
+    "themes",
+    "examples",
+    "THIRD_PARTY_NOTICES.md",
+    "integrity.json"
+  ],
+  "sideEffects": [
+    "**/*.css",
+    "./js/mono.js",
+    "./js/mono.min.js"
+  ],
+  "publishConfig": {
+    "access": "public"
+  },
+  "keywords": [
+    "css",
+    "components",
+    "typography",
+    "material",
+    "rtl",
+    "themes",
+    "icons"
+  ]
 }

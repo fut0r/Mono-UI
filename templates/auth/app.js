@@ -21,14 +21,16 @@ function changeMode(create) {
 }
 login.onclick = () => changeMode(false)
 register.onclick = () => changeMode(true)
-form.onsubmit = event => {
+form.onsubmit = (event) => {
   event.preventDefault()
   const name = alias.value.toLowerCase()
   if (pin.value !== '2486') {
     error.textContent = 'Use the public code 2486.'
     pin.focus()
   } else if (readers.has(name) === creating) {
-    error.textContent = creating ? 'Alias in use. Choose another or sign in.' : 'Register this alias or try maple.'
+    error.textContent = creating
+      ? 'Alias in use. Choose another or sign in.'
+      : 'Register this alias or try maple.'
     alias.focus()
   } else {
     readers.add(name)

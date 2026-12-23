@@ -17,12 +17,14 @@ for (const section of topics) {
       getSelection().selectAllChildren(code)
       copy.textContent = 'Selected. Use the copy command.'
     }
-    setTimeout(() => { copy.textContent = 'Copy HTML' }, 2600)
+    setTimeout(() => {
+      copy.textContent = 'Copy HTML'
+    }, 2600)
   }
   source.append(code, copy)
   section.append(source)
 }
-document.querySelector('#query').oninput = event => {
+document.querySelector('#query').oninput = (event) => {
   const query = event.target.value.trim().toLowerCase()
   let matches = 0
   for (const section of topics) {
@@ -31,5 +33,5 @@ document.querySelector('#query').oninput = event => {
     document.querySelector(`nav a[href="#${section.id}"]`).hidden = hidden
     if (!hidden) matches++
   }
-  results.textContent = query ? `${matches} matching ${matches===1 ? 'topic' : 'topics'}` : ''
+  results.textContent = query ? `${matches} matching ${matches === 1 ? 'topic' : 'topics'}` : ''
 }

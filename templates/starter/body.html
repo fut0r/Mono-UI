@@ -1,6 +1,7 @@
 <header class="mono-app-bar">
   <strong class="mono-title">Project checklist</strong>
-  <label>Theme
+  <label
+    >Theme
     <select class="mono-select" id="theme">
       <option value="classic">Classic</option>
       <option value="professional">Professional</option>
@@ -16,13 +17,21 @@
     <p id="count" role="status"></p>
     <progress id="progress" aria-label="Launch progress" value="1" max="4"></progress>
     <div id="tasks">
-      <label><input type="checkbox" checked><span>Choose a project name</span></label>
-      <label><input type="checkbox"><span>Set the type scale</span></label>
-      <label><input type="checkbox"><span>Check the mobile layout</span></label>
-      <label><input type="checkbox"><span>Share a preview</span></label>
+      <label><input type="checkbox" checked /><span>Choose a project name</span></label>
+      <label><input type="checkbox" /><span>Set the type scale</span></label>
+      <label><input type="checkbox" /><span>Check the mobile layout</span></label>
+      <label><input type="checkbox" /><span>Share a preview</span></label>
     </div>
     <form class="actions">
-      <input id="task" class="mono-input" aria-label="New task" placeholder="New task" maxlength="100" required pattern=".*\S.*">
+      <input
+        id="task"
+        class="mono-input"
+        aria-label="New task"
+        placeholder="New task"
+        maxlength="100"
+        required
+        pattern=".*\S.*"
+      />
       <button class="mono-btn mono-raised mono-primary">Add task</button>
     </form>
   </div>

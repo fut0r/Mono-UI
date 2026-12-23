@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.0.1 · 22 December 2026
+
+- Released the project desk, component refinements, localized examples and Studio updates described below.
+- Improved English and Arabic installation guidance and template descriptions.
+- Fixed the release source link in light and dark themes. Sandbox examples move focus when opened.
+- Updated the package guide, token count, favicon and deployment checks.
+
+## 1.0.1-rc.1
+
+This local release candidate retains the published 1.0.0 downloads separately.
+
+- The bilingual homepage uses sortable task rows, an action menu, density controls and a scoped theme.
+- Professional controls have tighter spacing, clearer state indicators and configurable borders. New table modifiers support stripes, borders and sticky headers.
+- Improved menu ownership, searchable options, nested commands, keyboard handling and scoped component tokens.
+- Added bilingual component recipes, lesson checks, editor feedback, editable font pairs and modular icon downloads.
+- Theme Studio reads v1 configurations and exports v2. Use the current Studio to import v2. Typography Studio retains its own v1 format.
+- Added a favicon fallback and pinned formatting and static analysis tools. The default documentation origin is now the verified custom domain.
+
 ## 1.0.0
 
 First stable release of the HTML, CSS and JavaScript toolkit. Public classes, entry points, data attributes, events and tokens follow the [API policy](CONTRIBUTING.md).

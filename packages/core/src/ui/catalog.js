@@ -4,17 +4,27 @@ import { navigation, surfaces, overlays } from './examples-navigation.js'
 import { feedback, data, professional } from './examples-data.js'
 
 const groups = {
-  Actions:actions,
-  Forms:forms,
-  Navigation:navigation,
-  Surfaces:surfaces,
-  Overlays:overlays,
-  Feedback:feedback,
-  'Data display':data,
-  Professional:professional
+  Actions: actions,
+  Forms: forms,
+  Navigation: navigation,
+  Surfaces: surfaces,
+  Overlays: overlays,
+  Feedback: feedback,
+  'Data display': data,
+  Professional: professional,
 }
 
-export const components = Object.entries(groups).flatMap(([category,entries]) =>
-  entries.map(([slug,name,arName,description,arDescription,usage,html,details]) =>
-    ({ slug,name,arName,category,description,arDescription,usage,html,status:'stable',...details }))
+export const components = Object.entries(groups).flatMap(([category, entries]) =>
+  entries.map(([slug, name, arName, description, arDescription, usage, html, details]) => ({
+    slug,
+    name,
+    arName,
+    category,
+    description,
+    arDescription,
+    usage,
+    html,
+    status: 'stable',
+    ...details,
+  })),
 )

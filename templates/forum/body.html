@@ -1,16 +1,21 @@
 <header>
   <div class="wrap">
     <h1 class="mono-display-1">Repair Club</h1>
-    <button class="mono-btn mono-raised mono-primary" id="new-topic" aria-haspopup="dialog">Ask a question</button>
+    <button class="mono-btn mono-raised mono-primary" id="new-topic" aria-haspopup="dialog">
+      Ask a question
+    </button>
   </div>
 </header>
 <main id="main" class="wrap">
   <aside>
     <label for="search">Search discussions</label>
-    <input id="search" class="mono-input" type="search" placeholder="Search topics">
+    <input id="search" class="mono-input" type="search" placeholder="Search topics" />
     <label for="category">Workshop</label>
     <select class="mono-select" id="category">
-      <option>All workshops</option><option>Bicycles</option><option>Clothing</option><option>Furniture</option>
+      <option>All workshops</option>
+      <option>Bicycles</option>
+      <option>Clothing</option>
+      <option>Furniture</option>
     </select>
     <p>Tell us what you’ve already tried. One specific question makes it easier for people to help.</p>
   </aside>
@@ -22,11 +27,17 @@
 <dialog aria-labelledby="new-heading" id="compose">
   <form id="new-form">
     <h2 class="mono-headline" id="new-heading">Ask a question</h2>
-    <label>Question
-      <input class="mono-input" id="title" required pattern=".*\S.*" maxlength="120">
+    <label
+      >Question
+      <input class="mono-input" id="title" required pattern=".*\S.*" maxlength="120" />
     </label>
-    <label>Workshop
-      <select class="mono-select" id="group"><option>Bicycles</option><option>Clothing</option><option>Furniture</option></select>
+    <label
+      >Workshop
+      <select class="mono-select" id="group">
+        <option>Bicycles</option>
+        <option>Clothing</option>
+        <option>Furniture</option>
+      </select>
     </label>
     <div class="actions">
       <button type="button" class="mono-btn mono-flat" id="cancel">Cancel</button>
@@ -45,7 +56,14 @@
     <div class="conversation" hidden>
       <ul></ul>
       <form class="actions">
-        <input class="mono-input" placeholder="Write a reply" aria-label="Reply" required maxlength="320" pattern=".*\S.*">
+        <input
+          class="mono-input"
+          placeholder="Write a reply"
+          aria-label="Reply"
+          required
+          maxlength="320"
+          pattern=".*\S.*"
+        />
         <button class="mono-btn mono-outlined">Reply locally</button>
       </form>
     </div>

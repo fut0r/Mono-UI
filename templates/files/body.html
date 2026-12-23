@@ -10,7 +10,9 @@
   <section>
     <div class="actions">
       <h2 class="mono-headline" id="location"></h2>
-      <button class="mono-btn mono-primary mono-raised" id="new" aria-haspopup="dialog">New text file</button>
+      <button class="mono-btn mono-primary mono-raised" id="new" aria-haspopup="dialog">
+        New text file
+      </button>
     </div>
     <p role="status" id="notice"></p>
     <ul id="list"></ul>
@@ -19,11 +21,20 @@
 <dialog aria-labelledby="heading">
   <form>
     <h2 class="mono-headline" id="heading">New file</h2>
-    <label>Name without the .txt suffix
-      <input id="name" class="mono-input" required maxlength="60" pattern="[\p{L}\p{N} _\-]+" aria-describedby="allowed">
+    <label
+      >Name without the .txt suffix
+      <input
+        id="name"
+        class="mono-input"
+        required
+        maxlength="60"
+        pattern="[\p{L}\p{N} _\-]+"
+        aria-describedby="allowed"
+      />
     </label>
     <small id="allowed">Use letters, numbers, spaces, hyphens and underscores.</small>
-    <label>Text
+    <label
+      >Text
       <textarea class="mono-input mono-code" id="contents" rows="7" maxlength="12000"></textarea>
     </label>
     <p id="error" role="alert"></p>

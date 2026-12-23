@@ -1,21 +1,93 @@
-body { background: #fff; }
-header { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 20px; background: #163d4a; color: white; padding: 18px 5%; }
-.layout { display: grid; grid-template-columns: 236px minmax(0, 1fr); gap: 6%; width: min(1100px, 90%); margin: 42px auto; }
-nav { align-self: start; display: grid; border-inline-end: 1px solid #d9e3e6; padding-inline-end: 20px; position: sticky; top: 20px; }
-nav label { font-size: .9375rem; font-weight: 600; }
-nav input { display: block; width: 100%; margin: 6px 0 14px; }
-nav a { padding: 9px 0; }
-p { margin: 12px 0; font-size: 1.0625rem; }
-#results { color: #526776; }
-section { padding-block: 24px; border-top: 1px solid #cddce2; }
-section .sample { padding: 22px; border: 1px solid #cddce2; }
-.sample p { margin: 0; }
-.source { background: #eff4f6; padding: 12px 18px; display: grid; gap: 12px; justify-items: start; }
-pre { white-space: pre-wrap; max-inline-size: 100%; overflow-wrap: anywhere; }
-.source button { font-size: .9375rem; }
-@media(max-width:740px) {
-  .layout { grid-template-columns: 1fr; gap: 24px; margin-block: 16px; }
-  nav { display: flex; flex-wrap: wrap; gap: 4px 16px; position: static; border: 0; padding: 0; }
-  nav label { flex: 1 1 100%; }
-  nav input { margin-bottom: 2px; }
+body {
+  background: #fff;
+}
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+  background: #163d4a;
+  color: white;
+  padding: 18px 5%;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  gap: 6%;
+  width: min(1100px, 90%);
+  margin: 42px auto;
+}
+nav {
+  align-self: start;
+  display: grid;
+  border-inline-end: 1px solid #d9e3e6;
+  padding-inline-end: 20px;
+  position: sticky;
+  top: 20px;
+}
+nav label {
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+nav input {
+  display: block;
+  width: 100%;
+  margin: 6px 0 14px;
+}
+nav a {
+  padding: 9px 0;
+}
+p {
+  margin: 12px 0;
+  font-size: 1.0625rem;
+}
+#results {
+  color: #526776;
+}
+section {
+  padding-block: 24px;
+  border-top: 1px solid #cddce2;
+}
+section .sample {
+  padding: 22px;
+  border: 1px solid #cddce2;
+}
+.sample p {
+  margin: 0;
+}
+.source {
+  background: #eff4f6;
+  padding: 12px 18px;
+  display: grid;
+  gap: 12px;
+  justify-items: start;
+}
+pre {
+  white-space: pre-wrap;
+  max-inline-size: 100%;
+  overflow-wrap: anywhere;
+}
+.source button {
+  font-size: 0.9375rem;
+}
+@media (max-width: 740px) {
+  .layout {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    margin-block: 16px;
+  }
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 16px;
+    position: static;
+    border: 0;
+    padding: 0;
+  }
+  nav label {
+    flex: 1 1 100%;
+  }
+  nav input {
+    margin-bottom: 2px;
+  }
 }

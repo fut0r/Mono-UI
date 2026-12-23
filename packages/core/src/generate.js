@@ -1,29 +1,35 @@
-import { systemTokens } from './system.js';
-import { families, scale, tokens } from './index.js';
+import { systemTokens, componentTokens } from './system.js'
+import { families, scale, tokens } from './index.js'
 
-import { layerOrder as layers } from './framework.js';
+import { layerOrder as layers } from './framework.js'
 const defaults = Object.entries(tokens)
-  .filter(([key, value]) => !Object.hasOwn(systemTokens,key) && !value.startsWith('var('))
+  .filter(
+    ([key, value]) =>
+      !Object.hasOwn(systemTokens, key) &&
+      !Object.hasOwn(componentTokens, key) &&
+      !value.startsWith('var('),
+  )
   .map(([key, value]) => `    ${key}: ${value};`)
-  .join('\n');
+  .join('\n')
 
 // Resolving aliases on :root would bind them to the document theme too early.
 // Build the fallback chain at the point of use so a nested scope can change
 // the base family without having to redeclare every heading and body token.
 function resolveToken(key) {
-  const value = tokens[key];
-  if (!value.startsWith('var(')) return `var(${key})`;
-  return `var(${key}, ${resolveToken(value.slice(4, -1))})`;
+  const value = tokens[key]
+  if (!value.startsWith('var(')) return `var(${key})`
+  return `var(${key}, ${resolveToken(value.slice(4, -1))})`
 }
 
 function roleRule({ slug }) {
-  const read = suffix => resolveToken(`--mono-${slug}-${suffix}`);
+  const read = (suffix) => resolveToken(`--mono-${slug}-${suffix}`)
   // The neutral wrapper must never mask a role on the same element.
-  const selector = slug === 'body' ? '.mono-body, :where(.mono-type)' : `.mono-${slug}`;
-  const arabic = slug === 'body' ? '.mono-body:lang(ar), :where(.mono-type):lang(ar)' : `${selector}:lang(ar)`;
-  const uppercase = slug === 'button' ? '\n    text-transform: uppercase;' : '';
-  const arabicFont = slug === 'code' ? '' :
-    `\n    font-family: var(--mono-${slug}-family, var(--mono-font-arabic));`;
+  const selector = slug === 'body' ? '.mono-body, :where(.mono-type)' : `.mono-${slug}`
+  const arabic =
+    slug === 'body' ? '.mono-body:lang(ar), :where(.mono-type):lang(ar)' : `${selector}:lang(ar)`
+  const uppercase = slug === 'button' ? '\n    text-transform: uppercase;' : ''
+  const arabicFont =
+    slug === 'code' ? '' : `\n    font-family: var(--mono-${slug}-family, var(--mono-font-arabic));`
   return `  ${selector} {
     font-family: ${read('family')};
     font-size: ${read('size')};
@@ -35,7 +41,7 @@ function roleRule({ slug }) {
   ${arabic} {${arabicFont}
     letter-spacing: normal;
     line-height: max(var(--mono-arabic-line-height), ${read('line-height')});
-  }`;
+  }`
 }
 
 export const typographyCSS = `${layers}
@@ -65,14 +71,15 @@ ${defaults}
 
 ${scale.map(roleRule).join('\n\n')}
 }
-`;
+`
 
-const fontRules = Object.entries(families)
-  .map(([slug, stack]) => `  .mono-font-${slug} { font-family: ${stack}; }`);
+const fontRules = Object.entries(families).map(
+  ([slug, stack]) => `  .mono-font-${slug} { font-family: ${stack}; }`,
+)
 const weightRules = Array.from({ length: 9 }, (_, index) => {
-  const weight = (index + 1) * 100;
-  return `  .mono-weight-${weight} { font-weight: ${weight}; }`;
-});
+  const weight = (index + 1) * 100
+  return `  .mono-weight-${weight} { font-weight: ${weight}; }`
+})
 
 export const utilitiesCSS = `${layers}
 
@@ -107,4 +114,4 @@ ${weightRules.join('\n')}
     white-space: nowrap;
   }
 }
-`;
+`

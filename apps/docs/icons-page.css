@@ -1,22 +1,33 @@
 #icon-browser {
   container: icons / inline-size;
-  font: 400 .875rem/1.5 var(--mono-font-family);
+  font: 400 0.875rem/1.5 var(--mono-font-family);
   color: var(--ink);
   overflow-wrap: anywhere;
 }
-#icon-browser:lang(ar) { font-family: var(--mono-font-arabic); line-height: 1.75; }
-#icon-browser a { text-decoration: underline; }
+#icon-browser:lang(ar) {
+  font-family: var(--mono-font-arabic);
+  line-height: 1.75;
+}
+#icon-browser a {
+  text-decoration: underline;
+}
 #icon-browser button {
   color: var(--primary);
   min-height: 36px;
   padding: 8px 12px;
   border-radius: 3px;
   font-weight: 500;
-  font-size: .875rem;
+  font-size: 0.875rem;
   line-height: 1.4;
 }
-#icon-browser button:enabled:hover { background: var(--hover); }
-#icon-browser button:disabled { color: var(--muted); opacity:.6; cursor: default; }
+#icon-browser button:enabled:hover {
+  background: var(--hover);
+}
+#icon-browser button:disabled {
+  color: var(--muted);
+  opacity: 0.6;
+  cursor: default;
+}
 #icon-browser .ic-sets {
   margin: 0 0 20px;
   padding: 0;
@@ -39,7 +50,9 @@
   padding: 6px 16px;
   font-weight: 500;
 }
-#icon-browser .ic-sets label:hover { background: var(--hover); }
+#icon-browser .ic-sets label:hover {
+  background: var(--hover);
+}
 #icon-browser .ic-sets input {
   position: absolute;
   inset: 0;
@@ -48,37 +61,50 @@
   opacity: 0;
   cursor: pointer;
 }
-#icon-browser .ic-sets label:has(:focus-visible) { outline: 3px solid var(--focus); outline-offset: 2px; }
-#icon-browser .ic-sets label:has(:checked) { color: var(--primary); box-shadow: inset 0 -3px; }
-#icon-browser .ic-sets small { font-size: .8125rem; font-weight: 400; }
+#icon-browser .ic-sets label:has(:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+#icon-browser .ic-sets label:has(:checked) {
+  color: var(--primary);
+  box-shadow: inset 0 -3px;
+}
+#icon-browser .ic-sets small {
+  font-size: 0.8125rem;
+  font-weight: 400;
+}
 #icon-browser .ic-controls {
   display: grid;
-  grid-template-columns: minmax(148px,1fr) minmax(130px,22%) minmax(108px,16%) 64px auto;
+  grid-template-columns: minmax(148px, 1fr) minmax(130px, 22%) minmax(108px, 16%) 64px auto;
   gap: 20px;
   align-items: end;
 }
 #icon-browser .ic-controls label {
   display: grid;
   min-width: 0;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   color: var(--muted);
   gap: 3px;
 }
-#icon-browser .ic-controls input, #icon-browser .ic-controls select {
+#icon-browser .ic-controls input,
+#icon-browser .ic-controls select {
   width: 100%;
   min-width: 0;
   padding: 4px 0;
   height: 38px;
-  font-size: .9375rem;
+  font-size: 0.9375rem;
   color: var(--ink);
 }
-#icon-browser .ic-controls select, #icon-browser .ic-controls input[type=search] {
+#icon-browser .ic-controls select,
+#icon-browser .ic-controls input[type='search'] {
   background-color: var(--paper);
-  border-radius: 0;
-  border: 0;
-  border-bottom: 1px solid var(--muted);
+  border-radius: 2px;
+  border: 1px solid var(--muted);
+  padding-inline: 8px;
 }
-#icon-browser .ic-controls input[type=color] { cursor: pointer; }
+#icon-browser .ic-controls input[type='color'] {
+  cursor: pointer;
+}
 #icon-browser .ic-controls output {
   direction: ltr;
   display: inline-block;
@@ -86,42 +112,85 @@
   margin-inline-start: 6px;
   font-variant-numeric: tabular-nums;
 }
-#icon-browser .ic-install { margin-block: 20px 8px; background: var(--canvas); border: 1px solid var(--line); border-radius: 3px; }
-#icon-browser .ic-install[open] { padding-bottom: 16px; }
+#icon-browser .ic-install {
+  margin-block: 20px 8px;
+  background: var(--canvas);
+  border: 1px solid var(--line);
+  border-radius: 3px;
+}
+#icon-browser .ic-install[open] {
+  padding-bottom: 16px;
+}
 #icon-browser .ic-install summary {
   padding: 12px 16px;
   color: var(--primary);
   font-weight: 500;
   cursor: pointer;
 }
-#icon-browser .ic-install :is(p,pre) { margin: 0 16px 12px; }
-#icon-browser .ic-install a { margin-inline-start: 16px; display:inline-block; }
+#icon-browser .ic-install :is(p, pre) {
+  margin: 0 16px 12px;
+}
+#icon-browser .ic-install a {
+  margin-inline-start: 16px;
+  display: inline-block;
+}
+#icon-browser #ic-pack {
+  margin-inline-start: 5px;
+}
+#icon-browser #ic-pack-status:not(:empty) {
+  margin-block: 12px;
+}
+#icon-browser #ic-keys {
+  font-size: 0.8125rem;
+  color: var(--muted);
+  margin-block: 4px 14px;
+}
 #icon-browser pre {
   direction: ltr;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
   padding: 12px;
-  font-size: .8125rem;
+  font-size: 0.8125rem;
   line-height: 1.6;
   border: 1px solid var(--line);
   border-radius: 2px;
   background: var(--paper);
 }
-#icon-browser :is(.ic-summary,.ic-pager,.ic-titlebar,.ic-buttons) { display: flex; flex-wrap: wrap; align-items: center; }
-#icon-browser :is(.ic-summary,.ic-titlebar) { justify-content: space-between; }
-#icon-browser .ic-summary { margin-block: 6px; min-height: 48px; font-weight: 500; gap: 6px; }
-#icon-browser .ic-pager { gap: 12px; }
-#icon-browser .ic-pager bdi { direction: ltr; color: var(--muted); font-variant-numeric: tabular-nums; font-weight: 400; }
+#icon-browser :is(.ic-summary, .ic-pager, .ic-titlebar, .ic-buttons) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+}
+#icon-browser :is(.ic-summary, .ic-titlebar) {
+  justify-content: space-between;
+}
+#icon-browser .ic-summary {
+  margin-block: 6px;
+  min-height: 48px;
+  font-weight: 500;
+  gap: 6px;
+}
+#icon-browser .ic-pager {
+  gap: 12px;
+}
+#icon-browser .ic-pager bdi {
+  direction: ltr;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+  font-weight: 400;
+}
 #icon-browser .ic-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill,minmax(116px,1fr));
+  grid-template-columns: repeat(auto-fill, minmax(116px, 1fr));
   border-inline-start: 1px solid var(--line);
   border-block-start: 1px solid var(--line);
 }
-#icon-browser .ic-grid:empty { display: none; }
+#icon-browser .ic-grid:empty {
+  display: none;
+}
 #icon-browser .ic-grid button {
   display: grid;
-  grid-template-rows: max(48px,var(--mono-icon-size)) auto;
+  grid-template-rows: max(48px, var(--mono-icon-size)) auto;
   align-content: start;
   justify-items: center;
   gap: 6px;
@@ -132,24 +201,62 @@
   border-block-end: 1px solid var(--line);
   min-width: 0;
 }
-#icon-browser .ic-grid button:focus-visible { outline-offset: -3px; }
-#icon-browser .ic-grid button span { align-self: center; }
+#icon-browser .ic-grid button:focus-visible {
+  outline-offset: -3px;
+}
+#icon-browser .ic-grid button:is(:focus-visible, :hover) {
+  background: var(--selected);
+}
+#icon-browser .ic-grid button span {
+  align-self: center;
+}
 #icon-browser .ic-grid bdi {
-  font: 400 .8125rem/1.4 var(--mono-font-family);
+  font: 400 0.8125rem/1.4 var(--mono-font-family);
   color: var(--muted);
   max-width: 100%;
   word-break: normal;
   overflow-wrap: anywhere;
 }
-#icon-browser :is(.ic-credits,.ic-note,#ic-codepoint) { font-size: .875rem; color: var(--muted); }
-#icon-browser .ic-note { margin-block: 16px 8px; }
-#icon-browser #ic-legacy { margin-inline-start: 12px; }
-#icon-browser #ic-dialog { width: min(490px,92vw); color: var(--ink); }
-#icon-browser .ic-titlebar { padding: 10px 18px 10px 24px; flex-wrap: nowrap; border-bottom: 1px solid var(--line); gap: 12px; }
-#icon-browser #ic-title { font-size: 1.25rem; line-height: 1.35; }
-#icon-browser #ic-close { font: 400 26px/1 Roboto, sans-serif; width: 42px; flex: none; color:var(--muted); }
-#icon-browser .ic-dialog-content { padding: 20px 24px; }
-#icon-browser .ic-sample { display: flex; align-items: center; gap: 16px; }
+#icon-browser :is(.ic-credits, .ic-note, #ic-codepoint) {
+  font-size: 0.875rem;
+  color: var(--muted);
+}
+#icon-browser .ic-note {
+  margin-block: 16px 8px;
+}
+#icon-browser #ic-legacy {
+  margin-inline-start: 12px;
+}
+#icon-browser #ic-dialog {
+  width: min(490px, 92vw);
+  color: var(--ink);
+}
+#icon-browser .ic-titlebar {
+  padding: 10px 18px 10px 24px;
+  flex-wrap: nowrap;
+  border-bottom: 1px solid var(--line);
+  gap: 12px;
+}
+#icon-browser #ic-title {
+  font-size: 1.25rem;
+  line-height: 1.35;
+}
+#icon-browser #ic-close {
+  font:
+    400 26px/1 Roboto,
+    sans-serif;
+  width: 42px;
+  flex: none;
+  color: var(--muted);
+}
+#icon-browser .ic-dialog-content {
+  padding: 20px 24px;
+}
+#icon-browser .ic-sample {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
 #icon-browser .ic-swatch {
   width: 86px;
   height: 86px;
@@ -159,36 +266,102 @@
   border-radius: 2px;
   flex: none;
 }
-#icon-browser #ic-copy-name { margin-inline-start: -12px; }
-#icon-browser #ic-dialog h3 { font-size: .875rem; margin-block: 18px 8px; }
-#icon-browser #ic-html { background: var(--canvas); user-select: all; }
-#icon-browser .ic-buttons { margin-block-start: 16px; gap: 8px; }
-#icon-browser #ic-copy-html { background: #3f51b5; color: white; box-shadow: var(--shadow); }
-#icon-browser #ic-copy-html:hover { background: #303f9f; }
-#icon-browser #ic-status { color: var(--primary); min-height: 1.5em; }
-#icon-browser textarea { width:100%; min-height:84px; color:var(--ink); background: var(--canvas); }
+#icon-browser #ic-copy-name {
+  margin-inline-start: -12px;
+}
+#icon-browser #ic-dialog h3 {
+  font-size: 0.875rem;
+  margin-block: 18px 8px;
+}
+#icon-browser #ic-html {
+  background: var(--canvas);
+  user-select: all;
+}
+#icon-browser .ic-buttons {
+  margin-block-start: 16px;
+  gap: 8px;
+}
+#icon-browser #ic-copy-html {
+  background: var(--primary);
+  color: var(--paper);
+  box-shadow: var(--shadow);
+}
+#icon-browser #ic-copy-html:hover {
+  box-shadow: var(--raised);
+}
+#icon-browser #ic-status {
+  color: var(--primary);
+  min-height: 1.5em;
+}
+#icon-browser textarea {
+  width: 100%;
+  min-height: 84px;
+  color: var(--ink);
+  background: var(--canvas);
+}
 @container icons (max-width: 700px) {
-  #icon-browser .ic-controls { grid-template-columns: 1fr 72px auto; gap: 14px; }
-  #icon-browser .ic-find { grid-column: span 2; }
-  #icon-browser .ic-sets { gap: 0; }
-  #icon-browser .ic-sets label { flex: 1; flex-direction: column; padding-inline: 6px; gap: 0; }
+  #icon-browser .ic-controls {
+    grid-template-columns: 1fr 72px auto;
+    gap: 14px;
+  }
+  #icon-browser .ic-find {
+    grid-column: span 2;
+  }
+  #icon-browser .ic-sets {
+    gap: 0;
+  }
+  #icon-browser .ic-sets label {
+    flex: 1;
+    flex-direction: column;
+    padding-inline: 6px;
+    gap: 0;
+  }
 }
 @container icons (max-width: 462px) {
-  #icon-browser .ic-controls { grid-template-columns: minmax(80px,1fr) 54px auto; gap: 10px; }
-  #icon-browser .ic-find { grid-column: span 3; }
-  #icon-browser .ic-controls label:nth-child(2) { grid-column: span 3; }
-  #icon-browser .ic-controls input[type=search] { font-size: 1rem; }
-  #icon-browser .ic-sets label { font-size: .8125rem; line-height: 1.4; }
-  #icon-browser .ic-grid { grid-template-columns: repeat(3,minmax(0,1fr)); }
-  #icon-browser .ic-pager { gap: 3px; }
-  #icon-browser .ic-pager button { padding: 8px; }
-  #icon-browser .ic-dialog-content { padding: 16px; }
-  #icon-browser .ic-sample { gap: 10px; }
+  #icon-browser .ic-controls {
+    grid-template-columns: minmax(80px, 1fr) 54px auto;
+    gap: 10px;
+  }
+  #icon-browser .ic-find {
+    grid-column: span 3;
+  }
+  #icon-browser .ic-controls label:nth-child(2) {
+    grid-column: span 3;
+  }
+  #icon-browser .ic-controls input[type='search'] {
+    font-size: 1rem;
+  }
+  #icon-browser .ic-sets label {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+  #icon-browser .ic-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  #icon-browser .ic-pager {
+    gap: 3px;
+  }
+  #icon-browser .ic-pager button {
+    padding: 8px;
+  }
+  #icon-browser .ic-dialog-content {
+    padding: 16px;
+  }
+  #icon-browser .ic-sample {
+    gap: 10px;
+  }
 }
 @container icons (max-width: 300px) {
-  #icon-browser .ic-grid { grid-template-columns: repeat(2,minmax(0,1fr)); }
-  #icon-browser .ic-pager { width:100%; justify-content:space-between; }
+  #icon-browser .ic-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  #icon-browser .ic-pager {
+    width: 100%;
+    justify-content: space-between;
+  }
 }
 @media (forced-colors: active) {
-  #icon-browser .ic-sets label:has(:checked) { border-bottom: 3px solid Highlight; }
+  #icon-browser .ic-sets label:has(:checked) {
+    border-bottom: 3px solid Highlight;
+  }
 }

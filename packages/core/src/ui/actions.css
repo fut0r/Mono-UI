@@ -1,80 +1,231 @@
 @layer mono.components {
   .mono-btn {
-    position:relative;
-    display:inline-flex;
-    align-items:center;
-    justify-content:center;
-    vertical-align:middle;
-    gap:var(--mono-spacing);
-    box-sizing:border-box;
-    padding:calc(var(--mono-spacing)*.75) calc(var(--mono-spacing)*2);
-    min-block-size:var(--mono-control-height);
-    min-inline-size:64px;
-    max-inline-size:100%;
-    border:var(--mono-border-width) solid transparent;
-    border-radius:var(--mono-btn-radius,var(--mono-radius));
-    background:transparent;
-    color:var(--mono-btn-color, var(--mono-accent,var(--mono-primary)));
-    font:var(--mono-button-weight) var(--mono-button-size)/var(--mono-button-line-height) var(--mono-button-family,var(--mono-font-family));
-    text-transform:uppercase;
-    letter-spacing:var(--mono-button-spacing);
-    text-decoration:none;
-    text-align:center;
-    overflow:hidden;
-    overflow-wrap:anywhere;
-    cursor:pointer;
-    user-select:none;
-    touch-action:manipulation;
-    transition:box-shadow var(--mono-motion-duration);
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    vertical-align: middle;
+    gap: var(--mono-spacing);
+    box-sizing: border-box;
+    padding: calc(var(--mono-spacing) * 0.75) calc(var(--mono-spacing) * 2);
+    min-block-size: var(--mono-btn-height, var(--mono-control-height));
+    min-inline-size: 64px;
+    max-inline-size: 100%;
+    border: var(--mono-border-width) solid transparent;
+    border-radius: var(--mono-btn-radius, var(--mono-radius));
+    background: transparent;
+    color: var(--mono-btn-color, var(--mono-accent, var(--mono-primary)));
+    font: var(--mono-button-weight) var(--mono-button-size)/var(--mono-button-line-height)
+      var(--mono-button-family, var(--mono-font-family));
+    text-transform: uppercase;
+    letter-spacing: var(--mono-button-spacing);
+    text-decoration: none;
+    text-align: center;
+    overflow: hidden;
+    overflow-wrap: anywhere;
+    cursor: pointer;
+    user-select: none;
+    touch-action: manipulation;
+    transition: box-shadow var(--mono-motion-duration);
   }
-  .mono-btn:lang(ar) { font-family:var(--mono-font-arabic);line-height:var(--mono-arabic-line-height);letter-spacing:normal }
-  .mono-btn:is(.mono-solid,.mono-raised,.mono-fab) {
-    background:var(--mono-btn-background,var(--mono-accent,var(--mono-primary)));
-    color:var(--mono-btn-color,var(--mono-on-primary));
+  .mono-btn:lang(ar) {
+    font-family: var(--mono-font-arabic);
+    line-height: var(--mono-arabic-line-height);
+    letter-spacing: normal;
   }
-  .mono-btn.mono-raised { box-shadow:var(--mono-elevation-2) }
-  .mono-btn.mono-minimal { min-inline-size:0;padding-inline:var(--mono-spacing);color:var(--mono-accent,var(--mono-text));text-transform:none;letter-spacing:normal }
-  .mono-btn.mono-flat { padding-inline:var(--mono-spacing) }
-  .mono-btn.mono-outlined { border-color:currentColor }
-  .mono-btn.mono-small { min-block-size:28px;font-size:.8125rem;padding:3px var(--mono-spacing) }
-  .mono-btn.mono-large { min-block-size:48px;font-size:1rem;padding:var(--mono-spacing) calc(var(--mono-spacing)*3) }
-  .mono-btn:is(.mono-icon-btn,.mono-fab) {
-    padding:0;
-    min-inline-size:0;
-    border-radius:50%;
-    inline-size:var(--mono-control-height);
-    aspect-ratio:1;
-    flex:none;
+  .mono-btn:is(.mono-solid, .mono-raised, .mono-fab) {
+    background: var(--mono-btn-background, var(--mono-accent, var(--mono-primary)));
+    color: var(--mono-btn-color, var(--mono-on-primary));
   }
-  .mono-btn.mono-fab { inline-size:56px;box-shadow:var(--mono-elevation-3) }
-  .mono-btn.mono-fab.mono-small { inline-size:40px }
-  .mono-btn svg { flex:none;inline-size:var(--mono-icon-size);block-size:var(--mono-icon-size);fill:currentColor }
-  .mono-btn:is(:hover,:focus-visible):not(:disabled,[aria-disabled=true],[aria-busy=true]) {
-    background-image:linear-gradient(color-mix(in srgb,currentColor 9%,transparent) 0 0);
-    text-decoration:none;
+  .mono-btn.mono-raised {
+    box-shadow: var(--mono-elevation-2);
   }
-  .mono-btn:is(.mono-raised,.mono-fab):active:not(:disabled,[aria-disabled=true]) { box-shadow:var(--mono-elevation-4) }
-  .mono-btn[aria-pressed=true] { background-color:var(--mono-primary);color:var(--mono-on-primary) }
-  .mono-btn:is(.mono-raised,.mono-solid,.mono-fab)[aria-pressed=true] {box-shadow:inset 0 0 0 3px var(--mono-surface),inset 0 0 0 4px currentColor;border-color:var(--mono-primary)}
-  .mono-btn:is(:disabled,[aria-disabled=true],[aria-busy=true]) { opacity:var(--mono-disabled-opacity);box-shadow:none;cursor:not-allowed }
-  .mono-btn[aria-busy=true] { cursor:progress }
+  .mono-btn.mono-minimal {
+    min-inline-size: 0;
+    padding-inline: var(--mono-spacing);
+    color: var(--mono-btn-color, var(--mono-accent, var(--mono-text)));
+    text-transform: none;
+    letter-spacing: normal;
+  }
+  .mono-btn.mono-flat {
+    padding-inline: var(--mono-spacing);
+  }
+  .mono-btn.mono-outlined {
+    border-color: currentColor;
+  }
+  .mono-btn.mono-small {
+    min-block-size: 28px;
+    font-size: 0.8125rem;
+    padding: 3px var(--mono-spacing);
+  }
+  .mono-btn.mono-large {
+    min-block-size: 48px;
+    font-size: 1rem;
+    padding: var(--mono-spacing) calc(var(--mono-spacing) * 3);
+  }
+  .mono-btn:is(.mono-icon-btn, .mono-fab) {
+    padding: 0;
+    min-inline-size: 0;
+    border-radius: 50%;
+    inline-size: var(--mono-btn-height, var(--mono-control-height));
+    aspect-ratio: 1;
+    flex: none;
+  }
+  .mono-btn.mono-fab {
+    inline-size: 56px;
+    box-shadow: var(--mono-elevation-3);
+  }
+  .mono-btn.mono-fab.mono-small {
+    inline-size: 40px;
+  }
+  .mono-btn svg {
+    flex: none;
+    inline-size: var(--mono-icon-size);
+    block-size: var(--mono-icon-size);
+    fill: currentColor;
+  }
+  .mono-btn:is(:hover, :focus-visible):not(:disabled, [aria-disabled='true'], [aria-busy='true']) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 9%, transparent) 0 0);
+    text-decoration: none;
+  }
+  .mono-btn:is(.mono-raised, .mono-fab):active:not(:disabled, [aria-disabled='true']) {
+    box-shadow: var(--mono-elevation-4);
+  }
+  .mono-btn:not(.mono-raised, .mono-fab):active:not(
+      :disabled,
+      [aria-disabled='true'],
+      [aria-busy='true']
+    ) {
+    background-image: linear-gradient(color-mix(in srgb, currentColor 16%, transparent) 0 0);
+  }
+  .mono-btn[aria-pressed='true'] {
+    background-color: var(--mono-primary);
+    color: var(--mono-on-primary);
+  }
+  .mono-btn:is(.mono-raised, .mono-solid, .mono-fab)[aria-pressed='true'] {
+    box-shadow:
+      inset 0 0 0 3px var(--mono-surface),
+      inset 0 0 0 4px currentColor;
+    border-color: var(--mono-primary);
+  }
+  .mono-btn:is(:disabled, [aria-disabled='true'], [aria-busy='true']) {
+    opacity: var(--mono-disabled-opacity);
+    box-shadow: none;
+    cursor: not-allowed;
+  }
+  .mono-btn[aria-busy='true'] {
+    cursor: progress;
+    opacity: 1;
+  }
+  .mono-btn[aria-busy='true']:not(:has(.mono-spinner))::before {
+    content: '';
+    box-sizing: border-box;
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    border: 2px solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: 50%;
+    animation: mono-busy 0.9s linear infinite;
+  }
+  .mono-btn:is(.mono-icon-btn, .mono-fab)[aria-busy='true']:not(:has(.mono-spinner))::before {
+    position: absolute;
+    inset: 2px;
+    inline-size: auto;
+    block-size: auto;
+  }
+  @keyframes mono-busy {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+  :is([data-mono-motion='off'] .mono-btn, .mono-btn[data-mono-motion='off'])[aria-busy='true']::before {
+    animation: none;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mono-btn[aria-busy='true']:not(:has(.mono-spinner))::before {
+      animation: none;
+    }
+  }
   .mono-ink {
-    display:block;
-    position:absolute;
-    background:currentColor;
-    border-radius:50%;
-    pointer-events:none;
-    opacity:0;
-    animation:mono-ripple calc(var(--mono-motion-duration)*2.5) ease-out;
+    display: block;
+    position: absolute;
+    background: currentColor;
+    border-radius: 50%;
+    pointer-events: none;
+    opacity: 0;
+    animation: mono-ripple calc(var(--mono-motion-duration) * 2.5) ease-out;
   }
-  @keyframes mono-ripple { from {opacity:var(--mono-ripple-opacity);transform:scale(0)} to {opacity:0;transform:scale(1)} }
-  .mono-btn-group {display:inline-flex;max-inline-size:100%;vertical-align:middle;align-items:stretch}
-  .mono-btn-group > .mono-btn {min-inline-size:0;flex:1 1 auto;padding-inline:calc(var(--mono-spacing)*1.5)}
-  .mono-btn-group > .mono-btn:not(:first-child) {border-start-start-radius:0;border-end-start-radius:0;margin-inline-start:calc(-1*var(--mono-border-width))}
-  .mono-btn-group > .mono-btn:not(:last-child) {border-start-end-radius:0;border-end-end-radius:0}
-  .mono-btn-group > .mono-btn:focus-visible {z-index:1}
-  @media (forced-colors:active) {
-    .mono-btn {border-color:ButtonText}
-    .mono-btn[aria-pressed=true] {border-color:Highlight;text-decoration:underline}
+  @keyframes mono-ripple {
+    from {
+      opacity: var(--mono-ripple-opacity);
+      transform: scale(0);
+    }
+    to {
+      opacity: 0;
+      transform: scale(1);
+    }
+  }
+  .mono-btn-group {
+    display: inline-flex;
+    max-inline-size: 100%;
+    vertical-align: middle;
+    align-items: stretch;
+  }
+  .mono-btn-group > .mono-btn {
+    min-inline-size: 0;
+    flex: 1 1 auto;
+    padding-inline: calc(var(--mono-spacing) * 1.5);
+  }
+  .mono-btn-group > .mono-btn:not(:first-child) {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+    margin-inline-start: calc(-1 * var(--mono-border-width));
+  }
+  .mono-btn-group > .mono-btn:not(:last-child) {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+  .mono-btn-group > .mono-btn:focus-visible {
+    z-index: 1;
+  }
+  .mono-btn-group.mono-segmented > .mono-btn {
+    border-color: var(--mono-border);
+    background-color: var(--mono-surface);
+    color: var(--mono-text);
+    text-transform: none;
+    letter-spacing: normal;
+    font-size: 0.875rem;
+    font-weight: 400;
+    line-height: 1.3;
+    box-shadow: inset 0 -1px color-mix(in srgb, var(--mono-text) 6%, transparent);
+  }
+  .mono-btn-group.mono-segmented > .mono-btn[aria-pressed='true'] {
+    z-index: 1;
+    color: var(--mono-primary);
+    background-color: var(--mono-hover);
+    border-color: currentColor;
+    box-shadow: inset 0 -2px currentColor;
+    font-weight: 500;
+  }
+  .mono-btn-group.mono-segmented > .mono-btn:focus-visible {
+    z-index: 2;
+  }
+  @media (pointer: coarse) {
+    .mono-btn:not(.mono-small, .mono-fab) {
+      min-block-size: max(40px, var(--mono-btn-height, var(--mono-control-height)));
+    }
+    .mono-btn.mono-icon-btn {
+      min-inline-size: 40px;
+    }
+  }
+  @media (forced-colors: active) {
+    .mono-btn {
+      border-color: ButtonText;
+    }
+    .mono-btn[aria-pressed='true'] {
+      border-color: Highlight;
+      text-decoration: underline;
+    }
   }
 }

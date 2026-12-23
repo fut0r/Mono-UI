@@ -8,10 +8,10 @@ function update() {
   document.querySelector('#count').textContent = `${progress.value} of ${progress.max} tasks complete`
 }
 
-document.querySelector('#theme').onchange = event => {
+document.querySelector('#theme').onchange = (event) => {
   document.documentElement.dataset.monoTheme = event.target.value
 }
-document.querySelector('form').onsubmit = event => {
+document.querySelector('form').onsubmit = (event) => {
   event.preventDefault()
   const label = document.createElement('label')
   const input = document.createElement('input')

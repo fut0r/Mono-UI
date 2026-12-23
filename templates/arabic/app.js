@@ -7,23 +7,26 @@ for (const item of events) {
   const available = Number(item.dataset.seats)
   let reserved = false
   function update() {
-    item.querySelector('small').textContent = 'المقاعد المتاحة ' + format.format(available - Number(reserved))
+    item.querySelector('small').textContent =
+      'المقاعد المتاحة ' + format.format(available - Number(reserved))
     button.textContent = reserved ? 'إلغاء الحجز' : 'احجز مقعدًا'
-    button.setAttribute('aria-label',button.textContent + ' · ' + title)
-    button.classList.toggle('mono-primary',!reserved)
-    button.classList.toggle('mono-raised',!reserved)
-    button.classList.toggle('mono-outlined',reserved)
+    button.setAttribute('aria-label', button.textContent + ' · ' + title)
+    button.classList.toggle('mono-primary', !reserved)
+    button.classList.toggle('mono-raised', !reserved)
+    button.classList.toggle('mono-outlined', reserved)
   }
   button.onclick = () => {
     reserved = !reserved
     update()
-    notice.textContent = (reserved ? 'تم حجز مقعد تجريبي في «' : 'تم إلغاء الحجز التجريبي في «') + title + '».'
+    notice.textContent =
+      (reserved ? 'تم حجز مقعد تجريبي في «' : 'تم إلغاء الحجز التجريبي في «') + title + '».'
   }
   update()
 }
-document.querySelector('#category').onchange = event => {
+document.querySelector('#category').onchange = (event) => {
   notice.textContent = ''
   for (const item of events) {
-    item.hidden = event.target.selectedIndex !== 0 && item.querySelector('span').textContent !== event.target.value
+    item.hidden =
+      event.target.selectedIndex !== 0 && item.querySelector('span').textContent !== event.target.value
   }
 }
