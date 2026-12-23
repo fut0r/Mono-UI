@@ -1,5 +1,9 @@
 import { test, expect } from '@playwright/test'
 import AxeBuilder from '@axe-core/playwright'
+import { readFileSync } from 'node:fs'
+
+// The mark is smaller than the whole-page screenshot's pixel tolerance.
+const githubPath = readFileSync('apps/docs/icons/github.svg', 'utf8').match(/<path d="([^"]+)"/)[1]
 
 for (const locale of ['', '/ar']) {
   test(
@@ -13,6 +17,9 @@ for (const locale of ['', '/ar']) {
         intro.evaluate((el) => getComputedStyle(el).getPropertyValue('--mark-ink').trim())
       await expect(intro).toHaveCSS('background-color', 'rgb(255, 255, 255)')
       await expect(intro).toHaveCSS('background-image', 'none')
+      const github = intro.getByRole('link', { name: 'GitHub', exact: true })
+      await expect(github).toHaveAttribute('href', 'https://github.com/fut0r/Mono-UI')
+      await expect(github.locator('svg path')).toHaveAttribute('d', githubPath)
       await page.setViewportSize({ width: 390, height: 844 })
       await intro.locator('[data-ink="#009688"]').click()
       expect(await color()).toBe('#009688')
@@ -36,6 +43,7 @@ for (const locale of ['', '/ar']) {
       await expect(title).toHaveCSS('text-decoration-line', 'underline')
       for (const width of [320, 390, 511, 820, 861, 1024, 1081, 1366]) {
         await page.setViewportSize({ width, height: 760 })
+        await expect(github.locator('svg')).toBeInViewport({ ratio: 1 })
         const overlaps = await intro.evaluate((el) => {
           const nodes = [...el.querySelectorAll('.mark-tools > *, .identity > *')]
           return nodes.flatMap((a, i) => {

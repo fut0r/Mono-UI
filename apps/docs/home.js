@@ -95,7 +95,7 @@ export function homepage(ar, version, components) {
     <nav class="intro-links mono-app" aria-label="${t('Get started', 'ابدأ الآن')}">
       <a class="mono-btn mono-raised mono-primary" href="${link('/overview/')}">${t('Documentation', 'التوثيق')}</a>
       <a class="mono-btn mono-flat" href="#demo">${icon('play_arrow')}${t('Live demo', 'تجربة مباشرة')}</a>
-      <a class="mono-btn mono-flat" href="https://github.com/fut0r/Mono-UI">${icon('code')}GitHub</a>
+      <a class="mono-btn mono-flat" href="https://github.com/fut0r/Mono-UI">${icon('github')}GitHub</a>
     </nav>
     </div>
     <div class="mark-tools mono-app" role="group" aria-label="${t('Customize the logo and title', 'تخصيص الشعار والعنوان')}">

@@ -458,7 +458,7 @@
     font-size: 13px;
     padding-inline: 5px;
   }
-  .intro-links .icon {
+  .intro-links [href='#demo'] .icon {
     display: none;
   }
   .mark-tools {
