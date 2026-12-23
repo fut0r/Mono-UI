@@ -5,7 +5,7 @@
 [![GitHub Actions](https://github.com/fut0r/Mono-UI/actions/workflows/ci.yml/badge.svg)](https://github.com/fut0r/Mono-UI/actions/workflows/ci.yml)
 [![npm Version](https://img.shields.io/npm/v/@arabdev/mono-ui?color=455A64)](https://www.npmjs.com/package/@arabdev/mono-ui)
 [![MIT License](https://img.shields.io/badge/license-MIT-455A64)](LICENSE)
-[![Documentation](https://img.shields.io/badge/docs-mono--ui.arabdev.site-455A64)](https://mono-ui.arabdev.site/)
+[![Documentation](https://img.shields.io/badge/docs-mono--ui.arabdev.site-455A64)](https://mono-ui.arabdev.site/overview/)
 [![JavaScript](https://img.shields.io/badge/JavaScript-Vanilla-455A64?logo=javascript&logoColor=white)](https://mono-ui.arabdev.site/api/)
 [![Dependencies](https://img.shields.io/badge/runtime_dependencies-zero-455A64)](package.json)
 [![RTL Support](https://img.shields.io/badge/direction-LTR%20%7C%20RTL-455A64)](https://mono-ui.arabdev.site/ar/)
