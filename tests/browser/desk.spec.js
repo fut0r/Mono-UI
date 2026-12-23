@@ -89,14 +89,17 @@ test('the opt-in press accepts only fixed commands, handles invalid input and ex
     /missing (\w)/i,
   )[1]
   await link.click()
+  // The command form is visible before the archive module attaches its submit handler.
+  await page.waitForURL('**/press/001/', { waitUntil: 'domcontentloaded' })
+  await expect(page.locator('#letter')).toBeAttached()
   await expect(page.locator('#letter')).toBeHidden()
   const run = async (text) => {
     await page.locator('#command').fill(text)
     await page.locator('#command').press('Enter')
   }
   await run('<b>unknown</b>')
-  await expect(page.locator('#transcript b')).toHaveCount(0)
   await expect(page.locator('#transcript')).toContainText('Unknown command')
+  await expect(page.locator('#transcript b')).toHaveCount(0)
   await page.getByRole('button', { name: 'clear' }).click()
   await expect(page.locator('#transcript')).toBeEmpty()
   for (const cmd of ['help', 'credits', 'about', 'archive'])
